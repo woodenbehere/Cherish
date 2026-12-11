@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cherish</title>
+<meta name="description" content="Daily marriage check-in, journal and therapy prep. Seen · Felt · Appreciated.">
+<meta name="theme-color" content="#7a2943">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cherish">
+<style>
+:root{
+  --bg:#faf6f1; --card:#ffffff; --ink:#2b2230; --ink2:#6b6070; --line:#e9e1d8;
+  --accent:#7a2943; --accent2:#a8415f; --accent-soft:#f6e7ec; --gold:#b8892f; --gold-soft:#f8efdc;
+  --good:#2e7d4f; --warn:#b26a00; --bad:#b3261e;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --radius:16px; --shadow:0 2px 10px rgba(60,30,40,.07);
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--accent),#68223a);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+header.top .logo{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:20px}
+header.top h1{font-family:var(--serif);font-weight:600;font-size:22px;margin:0;letter-spacing:.3px}
+header.top .tag{font-size:12px;opacity:.85;letter-spacing:1.5px;text-transform:uppercase}
+header.top .spacer{flex:1}
+.hbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:14px 14px 24px}
+.view{display:none}.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card h2{font-family:var(--serif);font-size:19px;margin:0 0 4px;color:var(--accent)}
+.card h3{font-size:15px;margin:14px 0 6px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 10px;line-height:1.4}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+label.f small{font-weight:400;color:var(--ink2)}
+textarea,input[type=text],input[type=time],input[type=date],input[type=password],select{width:100%;border:1px solid var(--line);background:#fffdfb;border-radius:12px;padding:10px 12px;font-size:16px;outline:none}
+textarea{min-height:70px;resize:vertical;line-height:1.4}
+textarea:focus,input:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px var(--accent-soft)}
+.datebar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.datebar .d{flex:1;text-align:center;font-family:var(--serif);font-size:18px;font-weight:600}
+.datebar .d small{display:block;font-family:var(--sans);font-size:12px;color:var(--ink2);font-weight:400}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.btn{border:none;background:var(--accent);color:#fff;border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;font-size:15px}
+.btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent2)}
+.btn.small{padding:7px 12px;font-size:14px}
+.btn.danger{background:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rate{margin:12px 0 4px}
+.rate .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rate .lbl b{font-size:15px}
+.rate .lbl span{font-size:12.5px;color:var(--ink2);text-align:right}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:#fffdfb;border-radius:10px;height:42px;font-weight:700;cursor:pointer;font-size:16px}
+.chip.on.l1{background:#b3261e;border-color:#b3261e;color:#fff}.chip.on.l2{background:#c4622d;border-color:#c4622d;color:#fff}.chip.on.l3{background:#b8892f;border-color:#b8892f;color:#fff}.chip.on.l4{background:#5f8f3e;border-color:#5f8f3e;color:#fff}.chip.on.l5{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.scale-hint{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:3px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line);background:#fffdfb;border-radius:10px;padding:9px 4px;cursor:pointer;font-weight:600;font-size:14px}
+.seg button.on[data-v=yes]{background:var(--good);color:#fff;border-color:var(--good)}
+.seg button.on[data-v=partly]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.seg button.on[data-v=no]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.intent{background:var(--gold-soft);border:1px solid #ecd9ad;border-radius:12px;padding:12px;font-family:var(--serif);font-size:16px;margin-bottom:10px}
+.flagrow{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--accent-soft);cursor:pointer;user-select:none}
+.flagrow .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--accent);display:grid;place-items:center;font-size:15px;color:transparent;flex:none}
+.flagrow.on .box{background:var(--accent);color:#fff}
+.saved{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}
+.saved.show{opacity:.92}
+.banner{background:linear-gradient(135deg,var(--accent),#5a1c30);color:#fff;border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.banner b{font-family:var(--serif);font-size:17px}
+.banner .btn{background:#fff;color:var(--accent);margin-top:10px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:none;padding:9px 0 8px;font-size:11px;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button .i{font-size:21px;line-height:1}
+nav.tabs button.on{color:var(--accent);font-weight:700}
+.calhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calhead .m{flex:1;text-align:center;font-family:var(--serif);font-size:19px;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{text-align:center;font-size:11px;color:var(--ink2);font-weight:700;padding:2px 0}
+.cal .c{aspect-ratio:1/1;border-radius:10px;border:1px solid var(--line);background:#fffdfb;position:relative;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-start;padding:4px 5px;font-size:13px;font-weight:600}
+.cal .c.out{visibility:hidden}
+.cal .c.today{outline:2px solid var(--gold);outline-offset:1px}
+.cal .c.future{opacity:.45}
+.cal .c .flag{position:absolute;right:4px;top:3px;font-size:10px}
+.cal .c .sess{position:absolute;left:4px;bottom:3px;font-size:10px}
+.cal .c .kept{position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2);margin-top:12px;align-items:center}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .n{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--accent)}
+.stat .t{font-size:12px;color:var(--ink2)}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:none}
+.list li .tx{flex:1;line-height:1.4;white-space:pre-wrap}
+.list li .tx small{display:block;color:var(--ink2);font-size:12px;white-space:normal}
+.list li.done .tx{text-decoration:line-through;color:var(--ink2)}
+.ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--accent2);background:#fff;flex:none;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:14px;padding:0}
+.ck.on{background:var(--accent2)}
+.x{background:none;border:none;color:var(--ink2);font-size:18px;cursor:pointer;padding:0 4px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+.cmp td.num,.cmp th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--good);font-weight:700}.down{color:var(--bad);font-weight:700}.flat{color:var(--ink2)}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.empty{color:var(--ink2);font-style:italic;font-size:14px}
+details.sess{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fffdfb}
+details.sess summary{cursor:pointer;font-weight:600}
+.daylink{color:var(--accent);text-decoration:underline;cursor:pointer}
+.chartwrap{position:relative}
+.chartwrap svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:10px;padding:8px 10px;font-size:12.5px;display:none;z-index:5;min-width:170px}
+.tip b{display:block;margin-bottom:3px}
+.tip .r{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.tip .r i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.rangebar{display:flex;gap:6px;margin-bottom:12px}
+.rangebar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.rangebar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ach .a{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:center;opacity:.45;filter:grayscale(1)}
+.ach .a.got{opacity:1;filter:none;background:var(--gold-soft);border-color:#ecd9ad}
+.ach .a .e{font-size:28px}
+.ach .a .n{font-weight:700;font-size:14px;margin-top:4px}
+.ach .a .d{font-size:12px;color:var(--ink2);margin-top:2px}
+.toast{position:fixed;top:calc(80px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-20px);background:var(--gold);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:all .35s;z-index:60;text-align:center;max-width:90vw;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#lock{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,var(--accent),#3e1323);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#lock.show{display:flex}
+#lock h2{font-family:var(--serif);font-size:28px;margin:8px 0 4px}
+#lock p{opacity:.85;margin:0 0 20px;text-align:center}
+.dots{display:flex;gap:14px;margin-bottom:24px}
+.dots span{width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+.dots span.f{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.pad button{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+.pad button.blank{visibility:hidden}
+#lock .forgot{margin-top:22px;background:none;border:none;color:#fff;opacity:.75;text-decoration:underline;cursor:pointer}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.modal{position:fixed;inset:0;background:rgba(30,15,20,.45);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal .sheet{background:var(--bg);width:100%;max-width:720px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.modal .sheet h2{font-family:var(--serif);color:var(--accent);margin:0 0 6px}
+footer.foot{text-align:center;color:var(--ink2);font-size:13px;padding:10px 0 20px;line-height:1.7}
+footer.foot a{color:var(--accent);font-weight:600;text-decoration:none}
+#printArea{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  header.top,nav.tabs,main,.saved,.toast,#lock,.modal,footer.foot{display:none!important}
+  #printArea{display:block;font-family:var(--sans);color:#000;padding:10px 24px}
+  #printArea h1{font-family:var(--serif);color:#7a2943;margin:0 0 2px;font-size:22px}
+  #printArea h2{font-family:var(--serif);color:#7a2943;font-size:16px;margin:16px 0 6px;border-bottom:1px solid #ddd;padding-bottom:3px}
+  #printArea table{border-collapse:collapse;width:100%;font-size:12px}
+  #printArea td,#printArea th{border:1px solid #ddd;padding:4px 6px;text-align:left}
+  #printArea ul{margin:4px 0;padding-left:18px;font-size:12.5px}
+  #printArea p{font-size:12.5px;margin:4px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="lock" aria-modal="true" role="dialog">
+  <div style="font-size:40px">♥</div>
+  <h2>Cherish</h2>
+  <p id="lockMsg">Enter your PIN</p>
+  <div class="dots" id="lockDots"><span></span><span></span><span></span><span></span></div>
+  <div class="pad" id="lockPad"></div>
+  <button class="forgot" id="forgotBtn">Forgot PIN?</button>
+</div>
+
+<header class="top">
+  <div class="logo">♥</div>
+  <div>
+    <h1>Cherish</h1>
+    <div class="tag">Seen · Felt · Appreciated</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="hbtn" id="installBtn" hidden>⤓ Install</button>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section class="view active" id="v-today">
+    <div id="sessionBanner"></div>
+    <div class="datebar">
+      <button class="iconbtn" id="prevDay" aria-label="Previous day">‹</button>
+      <div class="d" id="dayLabel"></div>
+      <button class="iconbtn" id="nextDay" aria-label="Next day">›</button>
+    </div>
+    <div class="row" style="justify-content:center;margin:-6px 0 12px" id="todayJump"></div>
+
+    <div class="card" id="yIntentCard" hidden>
+      <h2>Yesterday's intention</h2>
+      <div class="intent" id="yIntentText"></div>
+      <p class="sub" style="margin-bottom:6px">Did I follow through?</p>
+      <div class="seg" id="keptSeg">
+        <button data-v="yes">Yes</button><button data-v="partly">Partly</button><button data-v="no">No</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Seen · Felt · Appreciated</h2>
+      <p class="sub">Honestly, from her side of the table: how did today go?</p>
+      <div id="rate-seen"></div>
+      <div id="rate-felt"></div>
+      <div id="rate-appreciated"></div>
+      <label class="f" for="f-showed">What I actually did to show it <small>(specifics)</small></label>
+      <textarea id="f-showed" data-k="showed" placeholder="Thanked her for…, asked about…, put my phone down when…"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Us &amp; me</h2>
+      <p class="sub">The closeness between us, and how I carried myself.</p>
+      <div id="rate-connection"></div>
+      <div id="rate-tone"></div>
+      <div id="rate-patience"></div>
+    </div>
+
+    <div class="card">
+      <h2>The day</h2>
+      <label class="f" for="f-wins">Wins <small>· what went well between us</small></label>
+      <textarea id="f-wins" data-k="wins"></textarea>
+      <label class="f" for="f-struggles">Struggles <small>· what was hard</small></label>
+      <textarea id="f-struggles" data-k="struggles"></textarea>
+      <label class="f" for="f-triggers">Triggers <small>· what set me off</small></label>
+      <textarea id="f-triggers" data-k="triggers"></textarea>
+      <label class="f" for="f-handled">How I handled it <small>· and what I'd do differently</small></label>
+      <textarea id="f-handled" data-k="handled"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Her world</h2>
+      <p class="sub">What's going on with her? How did she seem, what is she carrying, what might she need from me?</p>
+      <textarea id="f-her" data-k="her" style="min-height:90px"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Tomorrow's intention</h2>
+      <p class="sub">One concrete thing I'll do for her tomorrow. I'll check it off tomorrow.</p>
+      <input type="text" id="f-intention" data-k="intention" placeholder="e.g. Ask about her day and just listen, no fixing">
+    </div>
+
+    <div class="card">
+      <h2>Journal</h2>
+      <p class="sub">Anything else on my heart and mind.</p>
+      <textarea id="f-journal" data-k="journal" style="min-height:130px"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="flagrow" id="flagRow"><div class="box">✓</div><div><b>Bring this day to therapy</b><div class="sub" style="margin:0">Shows up in my session prep</div></div></div>
+      <label class="f" for="quickTopic">Add a topic for therapy</label>
+      <div class="row"><input type="text" id="quickTopic" placeholder="Something to talk through" style="flex:1"><button class="btn small" id="quickTopicBtn">Add</button></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="v-cal">
+    <div class="stats" id="calStats" style="margin-bottom:14px"></div>
+    <div class="card">
+      <div class="calhead">
+        <button class="iconbtn" id="calPrev" aria-label="Previous month">‹</button>
+        <div class="m" id="calMonth"></div>
+        <button class="iconbtn" id="calNext" aria-label="Next month">›</button>
+      </div>
+      <div class="cal" id="calGrid"></div>
+      <div class="legend">
+        <span>Seen·Felt·Appreciated avg:</span>
+        <span><i class="sw" style="background:#f6e7ec"></i>1–2</span>
+        <span><i class="sw" style="background:#d89aab"></i>3</span>
+        <span><i class="sw" style="background:#a8415f"></i>4</span>
+        <span><i class="sw" style="background:#5e1d33"></i>5</span>
+      </div>
+      <div class="legend">
+        <span>⚑ therapy</span><span>🗨 session</span>
+        <span><i class="sw" style="background:var(--good);border-radius:50%"></i>intention kept</span>
+        <span><i class="sw" style="background:var(--gold);border-radius:50%"></i>partly</span>
+        <span><i class="sw" style="background:var(--bad);border-radius:50%"></i>missed</span>
+      </div>
+      <p class="sub" style="margin-top:10px">Tap any day to open, review or edit it.</p>
+    </div>
+  </section>
+
+  <!-- THERAPY -->
+  <section class="view" id="v-therapy">
+    <div class="banner" id="nextSessionCard"></div>
+
+    <div class="card">
+      <h2>My agenda</h2>
+      <p class="sub">Topics to bring up. Check them off once discussed.</p>
+      <ul class="list" id="topicList"></ul>
+      <div class="row" style="margin-top:10px"><input type="text" id="topicInput" placeholder="Add a topic" style="flex:1"><button class="btn small" id="topicAdd">Add</button></div>
+      <div id="flaggedDays"></div>
+    </div>
+
+    <div class="card">
+      <h2>This week at a glance</h2>
+      <p class="sub" id="weekRange"></p>
+      <div id="weekCompare"></div>
+    </div>
+
+    <div class="card">
+      <h2>Homework</h2>
+      <p class="sub" id="hwSub">From my last session.</p>
+      <ul class="list" id="hwList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>From my week</h2>
+      <h3>Wins</h3><ul class="list" id="wkWins"></ul>
+      <h3>Struggles</h3><ul class="list" id="wkStruggles"></ul>
+      <h3>Triggers &amp; how I handled them</h3><ul class="list" id="wkTriggers"></ul>
+      <h3>Her world</h3><ul class="list" id="wkHer"></ul>
+    </div>
+
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="logSessionBtn">✎ Log a session</button>
+      <button class="btn ghost" id="printBtn">⎙ Print / PDF summary</button>
+    </div>
+
+    <div class="card">
+      <h2>Session history</h2>
+      <div id="sessionHistory"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="v-progress">
+    <div class="stats" id="progStats" style="margin-bottom:14px"></div>
+    <div class="rangebar" id="rangeBar">
+      <button data-r="30" class="on">30 days</button><button data-r="90">90 days</button><button data-r="365">1 year</button>
+    </div>
+    <div class="card">
+      <h2>Daily scores</h2>
+      <p class="sub">1–5. Tap or drag across the chart for a day's numbers. Gaps are days not logged.</p>
+      <div class="chartwrap" id="chart1"></div>
+      <div class="legend" id="chart1Legend"></div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost small" id="tableToggle">Show as table</button></div>
+      <div id="chartTable" hidden style="margin-top:10px;max-height:320px;overflow:auto"></div>
+    </div>
+    <div class="card">
+      <h2>Intentions kept, by week</h2>
+      <p class="sub">Share of intentions I followed through on (partly counts as half).</p>
+      <div class="chartwrap" id="chart2"></div>
+    </div>
+    <div class="card">
+      <h2>Achievements</h2>
+      <div class="ach" id="achGrid"></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="view" id="v-more">
+    <div class="card">
+      <h2>Therapy schedule</h2>
+      <div class="row">
+        <div style="flex:1;min-width:140px"><label class="f" for="s-day">Day</label>
+          <select id="s-day"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></div>
+        <div style="flex:1;min-width:140px"><label class="f" for="s-time">Time</label><input type="time" id="s-time"></div>
+      </div>
+      <label class="f" for="s-therapist">Therapist's name <small>(optional, for the printout)</small></label>
+      <input type="text" id="s-therapist">
+    </div>
+
+    <div class="card">
+      <h2>Reminders</h2>
+      <p class="sub">Web apps can't reliably fire alarms on their own, so the dependable option is a repeating event in your phone's calendar, with an alert an hour before.</p>
+      <div class="row">
+        <button class="btn" id="icsBtn">📅 Add weekly reminder to calendar</button>
+        <button class="btn ghost" id="notifBtn">🔔 Allow in-app notifications</button>
+      </div>
+      <p class="sub" style="margin-top:8px" id="notifState"></p>
+    </div>
+
+    <div class="card">
+      <h2>PIN lock</h2>
+      <p class="sub" id="pinState"></p>
+      <div class="row">
+        <button class="btn" id="pinSet">Set PIN</button>
+        <button class="btn ghost" id="pinRemove">Remove PIN</button>
+      </div>
+      <label class="f" for="s-relock">Lock again after leaving the app</label>
+      <select id="s-relock">
+        <option value="0">Immediately</option><option value="60">After 1 minute</option><option value="300">After 5 minutes</option><option value="900">After 15 minutes</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="sub">Everything stays on this device. Export regularly so nothing is lost if the phone is replaced or the browser is cleared.</p>
+      <div class="row">
+        <button class="btn" id="exportBtn">⤓ Export backup</button>
+        <button class="btn ghost" id="importBtn">⤒ Import backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="sub" style="margin-top:8px" id="lastBackup"></p>
+    </div>
+
+    <div class="card">
+      <h2>Reset</h2>
+      <p class="sub">Erase every entry, session and setting on this device.</p>
+      <button class="btn danger" id="resetBtn">Erase all data</button>
+    </div>
+
+    <footer class="foot">
+      <div><b>Cherish</b> · a Parden Web App</div>
+      <div><a href="mailto:YOUR-EMAIL-HERE?subject=Cherish%20app">✉ Email me</a></div>
+      <div><a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">♥ Donate via Venmo @James-Parden</a></div>
+      <div style="font-size:11px;margin-top:6px">Your entries never leave this device.</div>
+    </footer>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="today" class="on"><span class="i">✎</span>Today</button>
+  <button data-v="cal"><span class="i">▦</span>Calendar</button>
+  <button data-v="therapy"><span class="i">🗨</span>Therapy</button>
+  <button data-v="progress"><span class="i">↗</span>Progress</button>
+  <button data-v="more"><span class="i">⚙</span>More</button>
+</nav>
+
+<div class="modal" id="sessionModal">
+  <div class="sheet">
+    <h2>Log a session</h2>
+    <p class="sub">Capture it while it's fresh.</p>
+    <label class="f" for="m-date">Session date</label>
+    <input type="date" id="m-date">
+    <label class="f" for="m-take">Key takeaways</label>
+    <textarea id="m-take" placeholder="What clicked, what I learned about myself or about her"></textarea>
+    <label class="f" for="m-hw">Homework <small>(one item per line)</small></label>
+    <textarea id="m-hw" placeholder="Practice the pause before responding&#10;Ask her one open question each evening"></textarea>
+    <label class="f" for="m-focus">My focus this week</label>
+    <input type="text" id="m-focus" placeholder="e.g. Softer start-ups">
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="m-save">Save session</button>
+      <button class="btn ghost" id="m-cancel">Cancel</button>
+      <button class="btn danger small" id="m-delete" hidden style="margin-left:auto">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pinModal">
+  <div class="sheet">
+    <h2 id="pinModalTitle">Set a PIN</h2>
+    <p class="sub">Four digits. If you forget it, the only way back in is erasing your data, so export a backup first.</p>
+    <label class="f" for="pin1">New PIN</label>
+    <input type="password" id="pin1" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off">
+    <label class="f" for="pin2">Confirm PIN</label>
+    <input type="password" id="pin2" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off">
+    <p class="sub" id="pinErr" style="color:var(--bad)"></p>
+    <div class="row"><button class="btn" id="pinSave">Save PIN</button><button class="btn ghost" id="pinCancel">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal" id="iosModal">
+  <div class="sheet">
+    <h2>Install on iPhone / iPad</h2>
+    <p>1. Tap the <b>Share</b> button (square with an arrow) in Safari.</p>
+    <p>2. Choose <b>Add to Home Screen</b>.</p>
+    <p>3. Tap <b>Add</b>.</p>
+    <button class="btn" id="iosClose">Got it</button>
+  </div>
+</div>
+
+<div class="saved" id="savedPill">Saved</div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+(() => {
+'use strict';
+const KEY = 'cherish-v1';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const todayStr = () => ymd(new Date());
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DOWL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtLong = s => { const d = parse(s); return `${DOWL[d.getDay()]}, ${MON[d.getMonth()].slice(0,3)} ${d.getDate()}`; };
+const fmtShort = s => { const d = parse(s); return `${DOW[d.getDay()]} ${MON[d.getMonth()].slice(0,3)} ${d.getDate()}`; };
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+// ---------- state ----------
+const defaults = () => ({
+  days: {}, topics: [], sessions: [], achievements: {},
+  settings: { sessionDay: 1, sessionTime: '18:30', therapist: '', pinHash: null, relock: 60, lastBackup: null, lastNotified: null }
+});
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch { S = defaults(); }
+S = Object.assign(defaults(), S); S.settings = Object.assign(defaults().settings, S.settings);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert('Could not save: storage may be full. Export a backup.'); } };
+let pillT;
+const flashSaved = () => { const p = $('#savedPill'); p.classList.add('show'); clearTimeout(pillT); pillT = setTimeout(() => p.classList.remove('show'), 900); };
+const toast = (msg) => { const t = $('#toast'); t.innerHTML = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); };
+
+const RATINGS = [
+  ['seen', 'Seen', 'I noticed her: her mood, her effort, what she said'],
+  ['felt', 'Felt', 'She felt understood; I listened before fixing or defending'],
+  ['appreciated', 'Appreciated', 'I thanked her, honored her, told her what she means to me'],
+  ['connection', 'Connection', 'How close we felt today'],
+  ['tone', 'Tone & words', 'How I spoke to her: gentle, respectful, no edge'],
+  ['patience', 'Patience', 'How I handled frustration']
+];
+const TEXT_KEYS = ['showed','wins','struggles','triggers','handled','her','intention','journal'];
+
+const day = (s) => S.days[s] || null;
+const ensureDay = (s) => (S.days[s] ||= {});
+const sfa = (d) => { if (!d) return null; const v = ['seen','felt','appreciated'].map(k => d[k]).filter(x => x); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+const conduct = (d) => { if (!d) return null; const v = ['tone','patience'].map(k => d[k]).filter(x => x); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+const isLogged = (d) => !!d && ['seen','felt','appreciated','connection','tone','patience'].some(k => d[k]);
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+
+// ---------- session timing ----------
+function sessionDateTime(dateStr) { const [h,m] = S.settings.sessionTime.split(':').map(Number); const d = parse(dateStr); d.setHours(h, m, 0, 0); return d; }
+function nextSession(now = new Date()) {
+  const d = new Date(now); d.setHours(0,0,0,0);
+  for (let i = 0; i < 8; i++) { const s = ymd(d); if (d.getDay() === +S.settings.sessionDay && sessionDateTime(s) > now) return s; d.setDate(d.getDate()+1); }
+}
+function prevSession(now = new Date()) {
+  const d = new Date(now); d.setHours(0,0,0,0);
+  for (let i = 0; i < 8; i++) { const s = ymd(d); if (d.getDay() === +S.settings.sessionDay && sessionDateTime(s) <= now) return s; d.setDate(d.getDate()-1); }
+}
+const fmtTime = t => { let [h,m] = t.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${pad2(m)} ${ap}`; };
+const lastSessionLog = () => [...S.sessions].sort((a,b) => b.date.localeCompare(a.date))[0] || null;
+
+// ---------- TODAY ----------
+let cur = todayStr();
+function buildRatings() {
+  RATINGS.forEach(([k, name, hint]) => {
+    const host = $('#rate-' + k);
+    host.className = 'rate';
+    host.innerHTML = `<div class="lbl"><b>${name}</b><span>${hint}</span></div>
+      <div class="chips">${[1,2,3,4,5].map(n => `<button class="chip" data-k="${k}" data-n="${n}" aria-label="${name} ${n}">${n}</button>`).join('')}</div>
+      <div class="scale-hint"><span>Missed it</span><span>Fully</span></div>`;
+  });
+  $$('.chip').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k, n = +b.dataset.n, d = ensureDay(cur);
+    d[k] = d[k] === n ? null : n; d.updated = Date.now();
+    save(); flashSaved(); paintRatings(); checkAchievements();
+  }));
+}
+function paintRatings() {
+  const d = day(cur) || {};
+  $$('.chip').forEach(b => { const on = d[b.dataset.k] === +b.dataset.n; b.className = 'chip' + (on ? ' on l' + b.dataset.n : ''); });
+}
+function renderToday() {
+  const t = todayStr();
+  $('#dayLabel').innerHTML = `${fmtLong(cur)}<small>${cur === t ? 'Today' : cur === addDays(t,-1) ? 'Yesterday' : parse(cur).getFullYear()}</small>`;
+  $('#nextDay').disabled = cur >= t; $('#nextDay').style.opacity = cur >= t ? .35 : 1;
+  $('#todayJump').innerHTML = cur !== t ? `<button class="btn ghost small" id="goToday">Jump to today</button>` : '';
+  if (cur !== t) $('#goToday').onclick = () => { cur = t; renderToday(); };
+  const d = day(cur) || {};
+  TEXT_KEYS.forEach(k => { const el = document.querySelector(`[data-k="${k}"]`); if (el && document.activeElement !== el) el.value = d[k] || ''; });
+  paintRatings();
+  const y = day(addDays(cur, -1));
+  if (y && y.intention) {
+    $('#yIntentCard').hidden = false; $('#yIntentText').textContent = y.intention;
+    $$('#keptSeg button').forEach(b => b.classList.toggle('on', y.kept === b.dataset.v));
+  } else $('#yIntentCard').hidden = true;
+  $('#flagRow').classList.toggle('on', !!d.flagged);
+  renderBanner();
+}
+function renderBanner() {
+  const t = todayStr(), nx = nextSession();
+  const host = $('#sessionBanner');
+  if (cur === t && nx === t) {
+    host.innerHTML = `<div class="banner"><b>Therapy today at ${fmtTime(S.settings.sessionTime)}</b><div style="font-size:14px;opacity:.9;margin-top:4px">Take five minutes to review your week and your agenda.</div><button class="btn small" id="bannerGo">Open my prep</button></div>`;
+    $('#bannerGo').onclick = () => go('therapy');
+  } else host.innerHTML = '';
+}
+let typeT;
+TEXT_KEYS.forEach(k => {
+  const el = document.querySelector(`[data-k="${k}"]`);
+  el.addEventListener('input', () => {
+    const d = ensureDay(cur); d[k] = el.value; d.updated = Date.now();
+    clearTimeout(typeT); typeT = setTimeout(() => { save(); flashSaved(); checkAchievements(); }, 500);
+  });
+});
+$$('#keptSeg button').forEach(b => b.addEventListener('click', () => {
+  const y = ensureDay(addDays(cur, -1)); y.kept = y.kept === b.dataset.v ? null : b.dataset.v;
+  save(); flashSaved(); renderToday(); checkAchievements();
+}));
+$('#flagRow').addEventListener('click', () => { const d = ensureDay(cur); d.flagged = !d.flagged; save(); flashSaved(); renderToday(); });
+$('#prevDay').onclick = () => { cur = addDays(cur, -1); renderToday(); };
+$('#nextDay').onclick = () => { if (cur < todayStr()) { cur = addDays(cur, 1); renderToday(); } };
+function addTopic(text, from) {
+  text = text.trim(); if (!text) return false;
+  S.topics.push({ id: uid(), text, created: todayStr(), from: from || null, done: false }); save(); flashSaved(); return true;
+}
+$('#quickTopicBtn').onclick = () => { if (addTopic($('#quickTopic').value, cur)) toast('Added to your therapy agenda'); $('#quickTopic').value = ''; };
+$('#quickTopic').addEventListener('keydown', e => { if (e.key === 'Enter') $('#quickTopicBtn').click(); });
+
+// ---------- streaks / stats ----------
+function streaks() {
+  const t = todayStr();
+  let curS = 0, s = isLogged(day(t)) ? t : addDays(t, -1);
+  while (isLogged(day(s))) { curS++; s = addDays(s, -1); }
+  const keys = Object.keys(S.days).filter(k => isLogged(S.days[k])).sort();
+  let best = 0, run = 0, prev = null;
+  keys.forEach(k => { run = prev && addDays(prev, 1) === k ? run + 1 : 1; best = Math.max(best, run); prev = k; });
+  return { cur: curS, best, total: keys.length };
+}
+function intentionStats(keys) {
+  let n = 0, pts = 0;
+  keys.forEach(k => { const d = day(k); if (d && d.intention && d.kept) { n++; pts += d.kept === 'yes' ? 1 : d.kept === 'partly' ? .5 : 0; } });
+  return { n, pts, pct: n ? Math.round(100 * pts / n) : null };
+}
+
+// ---------- CALENDAR ----------
+let calY, calM;
+function sfaColor(v) { if (v == null) return null; if (v < 2.5) return '#f6e7ec'; if (v < 3.5) return '#d89aab'; if (v < 4.5) return '#a8415f'; return '#5e1d33'; }
+function renderCal() {
+  const st = streaks(), it = intentionStats(Object.keys(S.days));
+  $('#calStats').innerHTML = [
+    [st.cur, 'day streak'], [st.best, 'best streak'], [st.total, 'days logged'], [it.pct == null ? '—' : it.pct + '%', 'intentions kept']
+  ].map(([n,t]) => `<div class="stat"><div class="n">${n}</div><div class="t">${t}</div></div>`).join('');
+  $('#calMonth').textContent = `${MON[calM]} ${calY}`;
+  const first = new Date(calY, calM, 1), start = first.getDay(), dim = new Date(calY, calM+1, 0).getDate();
+  const t = todayStr(), sessDates = new Set(S.sessions.map(s => s.date));
+  let h = DOW.map(d => `<div class="dow">${d[0]}</div>`).join('');
+  for (let i = 0; i < start; i++) h += `<div class="c out"></div>`;
+  for (let d = 1; d <= dim; d++) {
+    const s = `${calY}-${pad2(calM+1)}-${pad2(d)}`, dd = day(s), v = sfa(dd), col = sfaColor(v);
+    const dark = v != null && v >= 3.5;
+    const kc = dd && dd.kept ? ({yes:'var(--good)',partly:'var(--gold)',no:'var(--bad)'})[dd.kept] : null;
+    h += `<div class="c ${s === t ? 'today' : ''} ${s > t ? 'future' : ''}" data-d="${s}" style="${col ? `background:${col};color:${dark ? '#fff' : 'var(--ink)'};border-color:${col}` : ''}" title="${fmtLong(s)}${v != null ? ' · avg ' + v.toFixed(1) : ''}">${d}${dd && dd.flagged ? '<span class="flag">⚑</span>' : ''}${sessDates.has(s) ? '<span class="sess">🗨</span>' : ''}${kc ? `<span class="kept" style="background:${kc};box-shadow:0 0 0 2px #fff"></span>` : ''}</div>`;
+  }
+  $('#calGrid').innerHTML = h;
+  $$('#calGrid .c[data-d]').forEach(c => c.addEventListener('click', () => { if (c.dataset.d > t) return; cur = c.dataset.d; go('today'); }));
+}
+$('#calPrev').onclick = () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); };
+$('#calNext').onclick = () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); };
+
+// ---------- THERAPY ----------
+function weekWindow() {
+  const t = todayStr(), p = prevSession() || addDays(t, -7);
+  const keys = []; for (let s = p; s <= t; s = addDays(s, 1)) keys.push(s);
+  const prevKeys = []; for (let s = addDays(p, -7); s < p; s = addDays(s, 1)) prevKeys.push(s);
+  return { start: p, keys, prevKeys };
+}
+function statFor(keys, fn) { return avg(keys.map(k => fn(day(k))).filter(v => v != null)); }
+function weekData() {
+  const w = weekWindow();
+  const metrics = RATINGS.map(([k, name]) => ({ k, name, now: statFor(w.keys, d => d && d[k] ? d[k] : null), prev: statFor(w.prevKeys, d => d && d[k] ? d[k] : null) }));
+  const logged = w.keys.filter(k => isLogged(day(k))).length;
+  const it = intentionStats(w.keys.map(k => addDays(k, -1)));
+  const collect = (f) => w.keys.filter(k => day(k) && (day(k)[f] || '').trim()).map(k => ({ k, text: day(k)[f] }));
+  const triggers = w.keys.filter(k => day(k) && ((day(k).triggers || '').trim() || (day(k).handled || '').trim())).map(k => ({ k, text: day(k).triggers || '', handled: day(k).handled || '' }));
+  const flagged = w.keys.filter(k => day(k) && day(k).flagged);
+  return { w, metrics, logged, it, wins: collect('wins'), struggles: collect('struggles'), her: collect('her'), triggers, flagged };
+}
+const arrow = (a, b) => { if (a == null || b == null) return '<span class="flat">—</span>'; const d = a - b; if (Math.abs(d) < .15) return '<span class="flat">steady</span>'; return d > 0 ? `<span class="up">▲ ${d.toFixed(1)}</span>` : `<span class="down">▼ ${Math.abs(d).toFixed(1)}</span>`; };
+const fx = v => v == null ? '—' : v.toFixed(1);
+function renderTherapy() {
+  const now = new Date(), nx = nextSession(now), dt = sessionDateTime(nx);
+  const hrs = (dt - now) / 36e5;
+  const dayDiff = Math.round((parse(nx) - parse(todayStr())) / 864e5);
+  const when = dayDiff === 0 ? (hrs < 1 ? `in ${Math.max(1, Math.round(hrs*60))} minutes` : `today, in ${Math.round(hrs)} hours`) : dayDiff === 1 ? 'tomorrow' : `in ${dayDiff} days`;
+  $('#nextSessionCard').innerHTML = `<div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85">Next session${S.settings.therapist ? ' · ' + esc(S.settings.therapist) : ''}</div><b style="font-size:21px">${fmtLong(nx)} · ${fmtTime(S.settings.sessionTime)}</b><div style="opacity:.9;margin-top:2px">${when}</div>`;
+
+  const tl = $('#topicList');
+  const open = S.topics.filter(t => !t.done), done = S.topics.filter(t => t.done).slice(-5);
+  tl.innerHTML = open.length || done.length ? [...open, ...done].map(t => `<li class="${t.done ? 'done' : ''}"><button class="ck ${t.done ? 'on' : ''}" data-id="${t.id}" aria-label="Mark discussed">${t.done ? '✓' : ''}</button><div class="tx">${esc(t.text)}<small>added ${fmtShort(t.created)}${t.from && t.from !== t.created ? ' · about ' + fmtShort(t.from) : ''}</small></div><button class="x" data-del="${t.id}" aria-label="Delete">×</button></li>`).join('') : `<li><span class="empty">No topics yet. Add them through the week as they come up.</span></li>`;
+  tl.querySelectorAll('.ck').forEach(b => b.onclick = () => { const t = S.topics.find(x => x.id === b.dataset.id); t.done = !t.done; t.doneOn = t.done ? todayStr() : null; save(); renderTherapy(); });
+  tl.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.topics = S.topics.filter(x => x.id !== b.dataset.del); save(); renderTherapy(); });
+
+  const W = weekData();
+  $('#flaggedDays').innerHTML = W.flagged.length ? `<h3>Days I flagged</h3><div class="row">${W.flagged.map(k => `<span class="pill daylink" data-go="${k}">⚑ ${fmtShort(k)}</span>`).join('')}</div>` : '';
+  $('#weekRange').textContent = `Since last session (${fmtShort(W.w.start)}) · ${W.logged} of ${W.w.keys.length} days logged`;
+  $('#weekCompare').innerHTML = `<table class="cmp"><thead><tr><th>Score</th><th class="num">This week</th><th class="num">Prior week</th><th class="num">Change</th></tr></thead><tbody>
+    ${W.metrics.map(m => `<tr><td>${m.name}</td><td class="num"><b>${fx(m.now)}</b></td><td class="num">${fx(m.prev)}</td><td class="num">${arrow(m.now, m.prev)}</td></tr>`).join('')}
+    <tr><td>Intentions kept</td><td class="num"><b>${W.it.n ? W.it.pts + ' / ' + W.it.n : '—'}</b></td><td></td><td></td></tr></tbody></table>`;
+  const li = (arr, f) => arr.length ? arr.map(f).join('') : `<li><span class="empty">Nothing logged.</span></li>`;
+  $('#wkWins').innerHTML = li(W.wins, x => `<li><div class="tx">${esc(x.text)}<small class="daylink" data-go="${x.k}">${fmtShort(x.k)}</small></div></li>`);
+  $('#wkStruggles').innerHTML = li(W.struggles, x => `<li><div class="tx">${esc(x.text)}<small class="daylink" data-go="${x.k}">${fmtShort(x.k)}</small></div></li>`);
+  $('#wkTriggers').innerHTML = li(W.triggers, x => `<li><div class="tx">${esc(x.text)}${x.handled ? `<br><i style="color:var(--ink2)">→ ${esc(x.handled)}</i>` : ''}<small class="daylink" data-go="${x.k}">${fmtShort(x.k)}</small></div></li>`);
+  $('#wkHer').innerHTML = li(W.her, x => `<li><div class="tx">${esc(x.text)}<small class="daylink" data-go="${x.k}">${fmtShort(x.k)}</small></div></li>`);
+  $$('#v-therapy [data-go]').forEach(e => e.onclick = () => { cur = e.dataset.go; go('today'); });
+
+  const last = lastSessionLog();
+  if (last && last.homework && last.homework.length) {
+    $('#hwSub').textContent = `From my session on ${fmtShort(last.date)}${last.focus ? ' · Focus: ' + last.focus : ''}`;
+    $('#hwList').innerHTML = last.homework.map((h, i) => `<li class="${h.done ? 'done' : ''}"><button class="ck ${h.done ? 'on' : ''}" data-i="${i}" aria-label="Mark done">${h.done ? '✓' : ''}</button><div class="tx">${esc(h.text)}</div></li>`).join('');
+    $('#hwList').querySelectorAll('.ck').forEach(b => b.onclick = () => { const h = last.homework[+b.dataset.i]; h.done = !h.done; save(); renderTherapy(); checkAchievements(); });
+  } else { $('#hwSub').textContent = 'From my last session.'; $('#hwList').innerHTML = `<li><span class="empty">Log a session to track homework here.</span></li>`; }
+
+  const hist = [...S.sessions].sort((a,b) => b.date.localeCompare(a.date));
+  $('#sessionHistory').innerHTML = hist.length ? hist.map(s => `<details class="sess"><summary>${fmtLong(s.date)}${s.focus ? ' · ' + esc(s.focus) : ''}</summary>
+    ${s.takeaways ? `<p style="white-space:pre-wrap">${esc(s.takeaways)}</p>` : ''}
+    ${s.homework && s.homework.length ? `<p><b>Homework:</b></p><ul>${s.homework.map(h => `<li>${h.done ? '✓ ' : ''}${esc(h.text)}</li>`).join('')}</ul>` : ''}
+    <button class="btn ghost small" data-edit="${s.id}">Edit</button></details>`).join('') : `<span class="empty">No sessions logged yet.</span>`;
+  $$('[data-edit]').forEach(b => b.onclick = () => openSession(b.dataset.edit));
+}
+$('#topicAdd').onclick = () => { addTopic($('#topicInput').value); $('#topicInput').value = ''; renderTherapy(); };
+$('#topicInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('#topicAdd').click(); });
+
+let editing = null;
+function openSession(id) {
+  editing = id ? S.sessions.find(s => s.id === id) : null;
+  $('#m-date').value = editing ? editing.date : (prevSession() || todayStr());
+  $('#m-take').value = editing ? editing.takeaways || '' : '';
+  $('#m-hw').value = editing ? (editing.homework || []).map(h => h.text).join('\n') : '';
+  $('#m-focus').value = editing ? editing.focus || '' : '';
+  $('#m-delete').hidden = !editing;
+  $('#sessionModal').classList.add('show');
+}
+$('#logSessionBtn').onclick = () => openSession(null);
+$('#m-cancel').onclick = () => $('#sessionModal').classList.remove('show');
+$('#m-delete').onclick = () => { if (confirm('Delete this session log?')) { S.sessions = S.sessions.filter(s => s !== editing); save(); $('#sessionModal').classList.remove('show'); renderTherapy(); } };
+$('#m-save').onclick = () => {
+  const date = $('#m-date').value || todayStr();
+  const oldHw = editing ? editing.homework || [] : [];
+  const homework = $('#m-hw').value.split('\n').map(x => x.trim()).filter(Boolean).map(text => ({ text, done: !!(oldHw.find(h => h.text === text) || {}).done }));
+  const rec = { id: editing ? editing.id : uid(), date, takeaways: $('#m-take').value.trim(), homework, focus: $('#m-focus').value.trim() };
+  if (editing) Object.assign(editing, rec); else S.sessions.push(rec);
+  save(); $('#sessionModal').classList.remove('show'); renderTherapy(); checkAchievements(); toast('Session saved');
+};
+
+$('#printBtn').onclick = () => {
+  const W = weekData(), nx = nextSession(), last = lastSessionLog();
+  const ul = (arr, f) => arr.length ? `<ul>${arr.map(f).join('')}</ul>` : '<p><i>Nothing logged.</i></p>';
+  $('#printArea').innerHTML = `
+    <h1>Weekly reflection · ${fmtLong(nx)}</h1>
+    <p>Prepared for my session${S.settings.therapist ? ' with ' + esc(S.settings.therapist) : ''} · covering ${fmtShort(W.w.start)} – ${fmtShort(todayStr())} · ${W.logged} of ${W.w.keys.length} days logged</p>
+    <h2>Agenda</h2>${ul(S.topics.filter(t => !t.done), t => `<li>${esc(t.text)}</li>`)}
+    <h2>Scores (1–5)</h2><table><tr><th>Score</th><th>This week</th><th>Prior week</th></tr>
+    ${W.metrics.map(m => `<tr><td>${m.name}</td><td>${fx(m.now)}</td><td>${fx(m.prev)}</td></tr>`).join('')}
+    <tr><td>Intentions kept</td><td>${W.it.n ? W.it.pts + ' / ' + W.it.n : '—'}</td><td></td></tr></table>
+    ${last && last.homework.length ? `<h2>Homework from ${fmtShort(last.date)}</h2>${ul(last.homework, h => `<li>${h.done ? '☑' : '☐'} ${esc(h.text)}</li>`)}` : ''}
+    <h2>Wins</h2>${ul(W.wins, x => `<li><b>${fmtShort(x.k)}:</b> ${esc(x.text)}</li>`)}
+    <h2>Struggles</h2>${ul(W.struggles, x => `<li><b>${fmtShort(x.k)}:</b> ${esc(x.text)}</li>`)}
+    <h2>Triggers &amp; how I handled them</h2>${ul(W.triggers, x => `<li><b>${fmtShort(x.k)}:</b> ${esc(x.text)}${x.handled ? ' → ' + esc(x.handled) : ''}</li>`)}
+    <h2>Her world</h2>${ul(W.her, x => `<li><b>${fmtShort(x.k)}:</b> ${esc(x.text)}</li>`)}
+    ${W.flagged.length ? `<h2>Flagged days</h2>${W.flagged.map(k => { const d = day(k); return `<p><b>${fmtLong(k)}</b>${d.journal ? ': ' + esc(d.journal) : ''}</p>`; }).join('')}` : ''}`;
+  window.print();
+};
+
+// ---------- PROGRESS ----------
+let range = 30;
+function renderProgress() {
+  const st = streaks();
+  const all = Object.keys(S.days).filter(k => isLogged(S.days[k])).sort();
+  const avgSfa = statFor(all.slice(-30), sfa);
+  $('#progStats').innerHTML = [[st.cur, 'day streak'], [st.best, 'best streak'], [fx(avgSfa), 'S·F·A avg, last 30 logged'], [S.sessions.length, 'sessions logged']]
+    .map(([n,t]) => `<div class="stat"><div class="n">${n}</div><div class="t">${t}</div></div>`).join('');
+  $$('#rangeBar button').forEach(b => b.classList.toggle('on', +b.dataset.r === range));
+  drawLine(); drawBars(); renderAch();
+}
+$$('#rangeBar button').forEach(b => b.onclick = () => { range = +b.dataset.r; renderProgress(); });
+$('#tableToggle').onclick = () => { const t = $('#chartTable'); t.hidden = !t.hidden; $('#tableToggle').textContent = t.hidden ? 'Show as table' : 'Hide table'; };
+
+const SERIES = [
+  { key: 'sfa', name: 'Seen·Felt·Appreciated', color: 'var(--s1)', fn: sfa },
+  { key: 'conn', name: 'Connection', color: 'var(--s2)', fn: d => d && d.connection || null },
+  { key: 'cond', name: 'My conduct', color: 'var(--s3)', fn: conduct }
+];
+function drawLine() {
+  const t = todayStr(), keys = []; for (let i = range - 1; i >= 0; i--) keys.push(addDays(t, -i));
+  const W = 640, H = 260, L = 30, R = 12, T = 14, B = 28, pw = W - L - R, ph = H - T - B;
+  const x = i => L + i * pw / (keys.length - 1);
+  const y = v => T + ph - (v - 1) / 4 * ph;
+  let g = '';
+  for (let v = 1; v <= 5; v++) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee5dc" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#6b6070">${v}</text>`;
+  const ticks = 6;
+  for (let j = 0; j < ticks; j++) { const i = Math.round(j * (keys.length - 1) / (ticks - 1)); const d = parse(keys[i]); g += `<text x="${x(i)}" y="${H-8}" text-anchor="${j === 0 ? 'start' : j === ticks-1 ? 'end' : 'middle'}" font-size="11" fill="#6b6070">${MON[d.getMonth()].slice(0,3)} ${d.getDate()}</text>`; }
+  let paths = '', any = false;
+  SERIES.forEach(s => {
+    let dstr = '', pen = false, dots = '';
+    keys.forEach((k, i) => { const v = s.fn(day(k)); if (v == null) { pen = false; return; } any = true; dstr += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; if (range <= 30) dots += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"/>`; });
+    paths += `<path d="${dstr}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}`;
+  });
+  const host = $('#chart1');
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily scores chart">${g}${paths}<line id="xh" y1="${T}" y2="${T+ph}" stroke="#2b2230" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/></svg><div class="tip" id="tip1"></div>${any ? '' : '<p class="empty" style="text-align:center">Log a few days to see your trends.</p>'}`;
+  $('#chart1Legend').innerHTML = SERIES.map(s => `<span><i class="sw" style="background:${s.color};border:none;height:4px;width:16px;vertical-align:3px"></i>${s.name}</span>`).join('');
+  const svg = host.querySelector('svg'), tip = $('#tip1'), xh = svg.querySelector('#xh');
+  const move = (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(keys.length - 1, Math.round((px - L) / pw * (keys.length - 1))));
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+    const d = day(keys[i]);
+    tip.innerHTML = `<b>${fmtLong(keys[i])}</b>` + SERIES.map(s => `<div class="r"><span><i style="background:${s.color}"></i>${s.name}</span><span style="font-weight:700">${fx(s.fn(d))}</span></div>`).join('');
+    tip.style.display = 'block';
+    const left = x(i) * r.width / W; tip.style.left = Math.min(r.width - tip.offsetWidth, Math.max(0, left - tip.offsetWidth / 2)) + 'px'; tip.style.top = '-6px';
+  };
+  const out = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', out);
+  const rows = keys.filter(k => isLogged(day(k))).reverse();
+  $('#chartTable').innerHTML = rows.length ? `<table class="cmp"><thead><tr><th>Date</th>${SERIES.map(s => `<th class="num">${s.name}</th>`).join('')}</tr></thead><tbody>${rows.map(k => `<tr><td>${fmtShort(k)}</td>${SERIES.map(s => `<td class="num">${fx(s.fn(day(k)))}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="empty">No logged days in this range.</p>';
+}
+function drawBars() {
+  const weeks = Math.max(4, Math.min(26, Math.round(range / 7)));
+  const p = prevSession() || todayStr();
+  const data = [];
+  for (let w = weeks - 1; w >= 0; w--) {
+    const start = addDays(p, -7 * w), ks = []; for (let i = 0; i < 7; i++) ks.push(addDays(start, i - 1));
+    data.push({ start, ...intentionStats(ks) });
+  }
+  const W = 640, H = 200, L = 40, R = 8, T = 12, B = 26, pw = W - L - R, ph = H - T - B, bw = pw / data.length;
+  let g = '';
+  [0, 50, 100].forEach(v => { const yy = T + ph - v / 100 * ph; g += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#eee5dc"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="#6b6070">${v}%</text>`; });
+  data.forEach((d, i) => {
+    const bx = L + i * bw + 1, w = Math.max(4, bw - 2);
+    if (d.pct != null) { const h = Math.max(2, d.pct / 100 * ph), yy = T + ph - h, r = Math.min(4, w/2, h); g += `<path d="M${bx} ${T+ph} V${yy+r} Q${bx} ${yy} ${bx+r} ${yy} H${bx+w-r} Q${bx+w} ${yy} ${bx+w} ${yy+r} V${T+ph} Z" fill="var(--accent2)"><title>Week of ${fmtShort(d.start)}: ${d.pct}% (${d.pts} of ${d.n})</title></path>`; }
+    if (i % Math.ceil(data.length / 6) === 0) { const dd = parse(d.start); g += `<text x="${bx + w/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#6b6070">${MON[dd.getMonth()].slice(0,3)} ${dd.getDate()}</text>`; }
+  });
+  $('#chart2').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Intentions kept by week">${g}</svg>` + (data.some(d => d.n) ? '' : '<p class="empty" style="text-align:center">Set an intention tonight, check it off tomorrow.</p>');
+}
+
+// ---------- ACHIEVEMENTS ----------
+const ACH = [
+  ['first', '🌱', 'First step', 'Logged your first day', c => c.total >= 1],
+  ['s3', '🔥', 'Three days', '3-day streak', c => c.best >= 3],
+  ['s7', '📅', 'One week', '7-day streak', c => c.best >= 7],
+  ['s14', '💪', 'Two weeks', '14-day streak', c => c.best >= 14],
+  ['s30', '🏅', 'A month of showing up', '30-day streak', c => c.best >= 30],
+  ['s60', '🥈', 'Sixty days', '60-day streak', c => c.best >= 60],
+  ['s100', '🏆', 'One hundred', '100-day streak', c => c.best >= 100],
+  ['s365', '💍', 'A full year', '365-day streak', c => c.best >= 365],
+  ['i1', '✅', 'Followed through', 'Kept your first intention', c => c.kept >= 1],
+  ['i10', '🎯', 'Man of his word', 'Kept 10 intentions', c => c.kept >= 10],
+  ['i50', '🛡️', 'Consistent', 'Kept 50 intentions', c => c.kept >= 50],
+  ['pw', '⭐', 'Perfect week', '7 intentions kept in a row', c => c.keptRun >= 7],
+  ['555', '♥', 'Seen, felt, appreciated', 'A day of 5 · 5 · 5', c => c.perfectDay],
+  ['her10', '👂', 'Paying attention', 'Wrote about her world 10 days', c => c.her >= 10],
+  ['j30', '📖', 'Keeping the record', '30 journal entries', c => c.journal >= 30],
+  ['sess1', '🗨', 'Doing the work', 'Logged your first session', c => c.sessions >= 1],
+  ['sess4', '🧭', 'A month of sessions', 'Logged 4 sessions', c => c.sessions >= 4],
+  ['sess12', '🌄', 'Season of growth', 'Logged 12 sessions', c => c.sessions >= 12],
+  ['hw', '📝', 'Homework done', 'Finished all homework from a session', c => c.hwDone]
+];
+function achCtx() {
+  const st = streaks(), keys = Object.keys(S.days).sort();
+  let kept = 0, run = 0, keptRun = 0, her = 0, journal = 0, perfectDay = false;
+  keys.forEach(k => { const d = S.days[k];
+    if (d.kept === 'yes') { kept++; run++; keptRun = Math.max(keptRun, run); } else if (d.kept) run = 0;
+    if ((d.her || '').trim()) her++; if ((d.journal || '').trim()) journal++;
+    if (d.seen === 5 && d.felt === 5 && d.appreciated === 5) perfectDay = true; });
+  return { ...st, kept, keptRun, her, journal, perfectDay, sessions: S.sessions.length, hwDone: S.sessions.some(s => s.homework && s.homework.length && s.homework.every(h => h.done)) };
+}
+function checkAchievements() {
+  const c = achCtx(); const newly = [];
+  ACH.forEach(([id, e, n, , test]) => { if (!S.achievements[id] && test(c)) { S.achievements[id] = todayStr(); newly.push(`${e} ${n}`); } });
+  if (newly.length) { save(); toast('Achievement unlocked<br>' + newly.join('<br>')); }
+}
+function renderAch() {
+  $('#achGrid').innerHTML = ACH.map(([id, e, n, d]) => `<div class="a ${S.achievements[id] ? 'got' : ''}"><div class="e">${e}</div><div class="n">${n}</div><div class="d">${d}${S.achievements[id] ? '<br>' + fmtShort(S.achievements[id]) : ''}</div></div>`).join('');
+}
+
+// ---------- MORE ----------
+function renderMore() {
+  $('#s-day').value = S.settings.sessionDay; $('#s-time').value = S.settings.sessionTime; $('#s-therapist').value = S.settings.therapist || '';
+  $('#s-relock').value = S.settings.relock;
+  $('#pinState').textContent = S.settings.pinHash ? 'A PIN is set. The app locks when you leave it.' : 'No PIN set. Anyone with your phone can open this app.';
+  $('#pinSet').textContent = S.settings.pinHash ? 'Change PIN' : 'Set PIN'; $('#pinRemove').hidden = !S.settings.pinHash;
+  $('#lastBackup').textContent = S.settings.lastBackup ? 'Last backup: ' + new Date(S.settings.lastBackup).toLocaleString() : 'No backup yet.';
+  const n = ('Notification' in window) ? Notification.permission : 'unsupported';
+  $('#notifState').textContent = n === 'granted' ? 'In-app notifications are on: opening the app on session day shows a reminder.' : n === 'denied' ? 'Notifications are blocked in your browser settings.' : n === 'unsupported' ? 'This browser does not support notifications.' : '';
+}
+$('#s-day').onchange = e => { S.settings.sessionDay = +e.target.value; save(); flashSaved(); };
+$('#s-time').onchange = e => { if (e.target.value) { S.settings.sessionTime = e.target.value; save(); flashSaved(); } };
+$('#s-therapist').oninput = e => { S.settings.therapist = e.target.value; save(); };
+$('#s-relock').onchange = e => { S.settings.relock = +e.target.value; save(); flashSaved(); };
+
+$('#icsBtn').onclick = () => {
+  const nx = nextSession(), [h, m] = S.settings.sessionTime.split(':').map(Number);
+  const end = new Date(sessionDateTime(nx).getTime() + 3600e3);
+  const fmt = d => `${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+  const byday = ['SU','MO','TU','WE','TH','FR','SA'][S.settings.sessionDay];
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Parden Web Apps//Cherish//EN','BEGIN:VEVENT',
+    'UID:cherish-therapy-' + Date.now() + '@pardenwebapps', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+    'DTSTART:' + fmt(sessionDateTime(nx)), 'DTEND:' + fmt(end), 'RRULE:FREQ=WEEKLY;BYDAY=' + byday,
+    'SUMMARY:Therapy session', 'DESCRIPTION:Open Cherish and review your weekly prep beforehand.',
+    'BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:Therapy in 1 hour: review your prep in Cherish','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  download(new Blob([ics], { type: 'text/calendar' }), 'cherish-therapy-reminder.ics');
+};
+$('#notifBtn').onclick = async () => { if (!('Notification' in window)) return alert('Notifications are not supported in this browser.'); await Notification.requestPermission(); renderMore(); sessionDayNotify(); };
+function sessionDayNotify() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const t = todayStr(); if (nextSession() !== t || S.settings.lastNotified === t) return;
+  S.settings.lastNotified = t; save();
+  const body = `Therapy today at ${fmtTime(S.settings.sessionTime)}. Your weekly prep is ready.`;
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification('Cherish', { body, icon: 'icons/icon-192.png' }));
+  else try { new Notification('Cherish', { body }); } catch {}
+}
+
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+$('#exportBtn').onclick = () => {
+  S.settings.lastBackup = Date.now(); save();
+  const copy = JSON.parse(JSON.stringify(S)); copy._app = 'cherish'; copy._exported = new Date().toISOString();
+  download(new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' }), `cherish-backup-${todayStr()}.json`); renderMore();
+};
+$('#importBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.days || !d.settings) throw 0;
+    if (!confirm('Replace everything on this device with this backup?')) return;
+    const pin = S.settings.pinHash; S = Object.assign(defaults(), d); S.settings = Object.assign(defaults().settings, d.settings); if (!d.settings.pinHash) S.settings.pinHash = pin;
+    delete S._app; delete S._exported; save(); toast('Backup restored'); renderAll();
+  } catch { alert('That file is not a Cherish backup.'); }
+  e.target.value = '';
+};
+$('#resetBtn').onclick = () => { if (confirm('Erase ALL entries, sessions and settings on this device? This cannot be undone.') && confirm('Are you sure? Consider exporting a backup first.')) { localStorage.removeItem(KEY); location.reload(); } };
+
+// ---------- PIN ----------
+async function hashPin(p) {
+  const data = new TextEncoder().encode('cherish:' + p);
+  if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest('SHA-256', data); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+  let h = 5381; for (const c of data) h = ((h << 5) + h + c) >>> 0; return 'djb' + h;
+}
+$('#pinSet').onclick = () => { $('#pin1').value = $('#pin2').value = ''; $('#pinErr').textContent = ''; $('#pinModalTitle').textContent = S.settings.pinHash ? 'Change PIN' : 'Set a PIN'; $('#pinModal').classList.add('show'); setTimeout(() => $('#pin1').focus(), 100); };
+$('#pinCancel').onclick = () => $('#pinModal').classList.remove('show');
+$('#pinSave').onclick = async () => {
+  const a = $('#pin1').value, b = $('#pin2').value;
+  if (!/^\d{4}$/.test(a)) return $('#pinErr').textContent = 'PIN must be exactly 4 digits.';
+  if (a !== b) return $('#pinErr').textContent = "PINs don't match.";
+  S.settings.pinHash = await hashPin(a); save(); $('#pinModal').classList.remove('show'); renderMore(); toast('PIN set');
+};
+$('#pinRemove').onclick = () => { if (confirm('Remove the PIN lock?')) { S.settings.pinHash = null; save(); renderMore(); } };
+$('#iosClose').onclick = () => $('#iosModal').classList.remove('show');
+
+let entry = '', fails = 0, lockedUntil = 0, unlocked = false, checking = false;
+function buildPad() {
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  $('#lockPad').innerHTML = keys.map(k => `<button class="${k === '' ? 'blank' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Delete' : k}">${k}</button>`).join('');
+  $$('#lockPad button').forEach(b => b.onclick = () => press(b.dataset.k));
+}
+function paintDots() { $$('#lockDots span').forEach((s, i) => s.classList.toggle('f', i < entry.length)); }
+async function press(k) {
+  if (Date.now() < lockedUntil || checking) return;
+  if (k === '⌫') entry = entry.slice(0, -1); else if (k && entry.length < 4) entry += k;
+  paintDots();
+  if (entry.length === 4) {
+    checking = true;
+    const ok = (await hashPin(entry)) === S.settings.pinHash; entry = ''; checking = false;
+    if (ok) { fails = 0; unlocked = true; $('#lock').classList.remove('show'); $('#lockMsg').textContent = 'Enter your PIN'; paintDots(); sessionDayNotify(); }
+    else { fails++; $('#lockDots').classList.add('shake'); setTimeout(() => { $('#lockDots').classList.remove('shake'); paintDots(); }, 400);
+      if (fails >= 5) { lockedUntil = Date.now() + 30000; $('#lockMsg').textContent = 'Too many tries. Wait 30 seconds.'; setTimeout(() => { $('#lockMsg').textContent = 'Enter your PIN'; fails = 0; }, 30000); }
+      else $('#lockMsg').textContent = 'Wrong PIN. Try again.'; }
+  }
+}
+document.addEventListener('keydown', e => { if (!$('#lock').classList.contains('show')) return; if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); });
+$('#forgotBtn').onclick = () => { if (confirm('The only way to reset a forgotten PIN is to ERASE ALL DATA on this device (you can restore from a backup file afterward). Erase everything?')) { localStorage.removeItem(KEY); location.reload(); } };
+function lockIfNeeded() { if (S.settings.pinHash) { unlocked = false; entry = ''; paintDots(); $('#lock').classList.add('show'); } else unlocked = true; }
+let hiddenAt = 0, lastDay = todayStr();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (S.settings.pinHash && hiddenAt && (Date.now() - hiddenAt) / 1000 >= S.settings.relock) lockIfNeeded();
+  const t = todayStr();
+  if (t !== lastDay) { if (cur === lastDay) cur = t; lastDay = t; }
+  if (!document.activeElement || !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) renderAll();
+  if (unlocked) sessionDayNotify();
+});
+
+// ---------- nav ----------
+const VIEWS = { today: renderToday, cal: renderCal, therapy: renderTherapy, progress: renderProgress, more: renderMore };
+let view = 'today';
+function go(v) {
+  view = v; $$('.view').forEach(s => s.classList.toggle('active', s.id === 'v-' + v));
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  VIEWS[v](); window.scrollTo(0, 0);
+}
+$$('#tabs button').forEach(b => b.onclick = () => { if (b.dataset.v === 'cal') { const d = parse(cur); calY = d.getFullYear(); calM = d.getMonth(); } go(b.dataset.v); });
+function renderAll() { VIEWS[view](); }
+
+// ---------- install ----------
+let deferred = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
+window.addEventListener('appinstalled', () => { $('#installBtn').hidden = true; });
+if (!standalone && isIOS) $('#installBtn').hidden = false;
+$('#installBtn').onclick = async () => { if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').hidden = true; } else if (isIOS) $('#iosModal').classList.add('show'); };
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- boot ----------
+buildRatings(); buildPad();
+const sd = new Date(); calY = sd.getFullYear(); calM = sd.getMonth();
+renderToday();
+lockIfNeeded(); if (unlocked) sessionDayNotify();
+})();
+</script>
+</body>
+</html>
