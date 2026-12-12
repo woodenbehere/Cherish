@@ -467,6 +467,7 @@ footer.foot a{color:var(--accent-text);font-weight:600;text-decoration:none}
       <div><a href="mailto:YOUR-EMAIL-HERE?subject=Cherish%20app">✉ Email me</a></div>
       <div><a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">♥ Donate via Venmo @James-Parden</a></div>
       <div style="font-size:11px;margin-top:6px">Your entries never leave this device.</div>
+      <div style="font-size:12px;margin-top:4px" id="appVersion"></div>
     </footer>
   </section>
 </main>
@@ -543,6 +544,8 @@ footer.foot a{color:var(--accent-text);font-weight:600;text-decoration:none}
 (() => {
 'use strict';
 const KEY = 'cherish-v1';
+const APP_VERSION = '1.4.0'; // keep in step with VERSION in sw.js
+const APP_DATE = 'Dec 11, 2026';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1008,6 +1011,7 @@ function renderAch() {
 function renderMore() {
   $('#s-day').value = S.settings.sessionDay; $('#s-time').value = S.settings.sessionTime; $('#s-therapist').value = S.settings.therapist || '';
   $('#s-relock').value = S.settings.relock;
+  $('#appVersion').textContent = `Version ${APP_VERSION} · ${APP_DATE}`;
   $$('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === (S.settings.theme || 'auto')));
   $('#pinState').textContent = S.settings.pinHash ? 'A PIN is set. The app locks when you leave it.' : 'No PIN set. Anyone with your phone can open this app.';
   $('#pinSet').textContent = S.settings.pinHash ? 'Change PIN' : 'Set PIN'; $('#pinRemove').hidden = !S.settings.pinHash;
