@@ -544,7 +544,7 @@ footer.foot a{color:var(--accent-text);font-weight:600;text-decoration:none}
 (() => {
 'use strict';
 const KEY = 'cherish-v1';
-const APP_VERSION = '1.4.0'; // keep in step with VERSION in sw.js
+const APP_VERSION = '1.4.1'; // keep in step with VERSION in sw.js
 const APP_DATE = 'Dec 11, 2026';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -1139,7 +1139,18 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferr
 window.addEventListener('appinstalled', () => { $('#installBtn').hidden = true; });
 if (!standalone && isIOS) $('#installBtn').hidden = false;
 $('#installBtn').onclick = async () => { if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').hidden = true; } else if (isIOS) $('#iosModal').classList.add('show'); };
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // A new version just took over: reload once, unless he's mid-typing.
+    if (!hadController || reloaded) return;
+    const typing = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
+    if (!typing) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
+  }).catch(() => {});
+}
 
 // ---------- boot ----------
 buildRatings(); buildPad();
