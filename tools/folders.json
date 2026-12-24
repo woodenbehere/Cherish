@@ -1,0 +1,11 @@
+{
+  "core": "Setup shared by every screen: helpers, saved data, dates, session timing, streaks, switching screens",
+  "data": "The six daily scores and the journal's text fields",
+  "photos": "Screenshots: storage in IndexedDB, thumbnails, the viewer and its buttons",
+  "today": "The Today screen: the daily check-in and journal",
+  "calendar": "The Calendar screen",
+  "therapy": "The Therapy screen: week summary, agenda, homework, session log and the printout",
+  "progress": "The Progress screen: stats, charts and achievements",
+  "more": "The More screen: settings, reminders, backup",
+  "app": "Around the app: PIN lock, coming back to it, install and offline, start-up"
+}

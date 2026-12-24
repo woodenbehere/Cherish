@@ -1,0 +1,68 @@
+/* Calendar grid */
+.calhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.calhead .m {
+  flex: 1;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.cal .dow {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink2);
+  font-weight: 700;
+  padding: 2px 0;
+}
+.cal .c {
+  aspect-ratio: 1/1;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cal .c.out {
+  visibility: hidden;
+}
+.cal .c.today {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.cal .c.future {
+  opacity: 0.45;
+}
+.cal .c .flag {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  font-size: 10px;
+}
+.cal .c .sess {
+  position: absolute;
+  left: 4px;
+  bottom: 3px;
+  font-size: 10px;
+}
+.cal .c .pic {
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  font-size: 10px;
+}
