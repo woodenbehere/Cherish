@@ -1,0 +1,147 @@
+/* Today screen: score chips, follow-through buttons, theme buttons, intention, flag */
+.rate {
+  margin: 12px 0 4px;
+}
+.rate .lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.rate .lbl b {
+  font-size: 15px;
+}
+.rate .lbl span {
+  font-size: 12.5px;
+  color: var(--ink2);
+  text-align: right;
+}
+.chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--field);
+  border-radius: 10px;
+  height: 42px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 16px;
+}
+.chip.on.l1 {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+.chip.on.l2 {
+  background: #c4622d;
+  border-color: #c4622d;
+  color: #fff;
+}
+.chip.on.l3 {
+  background: #b8892f;
+  border-color: #b8892f;
+  color: #fff;
+}
+.chip.on.l4 {
+  background: #5f8f3e;
+  border-color: #5f8f3e;
+  color: #fff;
+}
+.chip.on.l5 {
+  background: #2e7d4f;
+  border-color: #2e7d4f;
+  color: #fff;
+}
+.scale-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink2);
+  margin-top: 3px;
+}
+.seg {
+  display: flex;
+  gap: 6px;
+}
+.seg button {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--field);
+  border-radius: 10px;
+  padding: 9px 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.seg button.on[data-v='yes'] {
+  background: var(--good);
+  color: #fff;
+  border-color: var(--good);
+}
+.seg button.on[data-v='partly'] {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+.seg button.on[data-v='no'] {
+  background: var(--bad);
+  color: #fff;
+  border-color: var(--bad);
+}
+.tseg {
+  display: flex;
+  gap: 6px;
+}
+.tseg button {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--field);
+  border-radius: 10px;
+  padding: 10px 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.tseg button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.intent {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: var(--serif);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.flagrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  cursor: pointer;
+  user-select: none;
+}
+.flagrow .box {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: transparent;
+  flex: none;
+}
+.flagrow.on .box {
+  background: var(--accent);
+  color: #fff;
+}

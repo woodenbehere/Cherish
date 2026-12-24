@@ -1,0 +1,92 @@
+/* Charts, range buttons and achievements */
+.chartwrap {
+  position: relative;
+}
+.chartwrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: pan-y;
+}
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  display: none;
+  z-index: 5;
+  min-width: 170px;
+}
+.tip b {
+  display: block;
+  margin-bottom: 3px;
+}
+.tip .r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+.tip .r i {
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.rangebar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.rangebar button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.rangebar button.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.ach {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.ach .a {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--card);
+  text-align: center;
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+.ach .a.got {
+  opacity: 1;
+  filter: none;
+  background: var(--gold-soft);
+  border-color: var(--gold-line);
+}
+.ach .a .e {
+  font-size: 28px;
+}
+.ach .a .n {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.ach .a .d {
+  font-size: 12px;
+  color: var(--ink2);
+  margin-top: 2px;
+}

@@ -1,0 +1,167 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "icon": "\ud83d\udcd6",
+   "blurb": "What the app does, how the code is laid out, how it's built, and the JavaScript it uses.",
+   "items": [
+    {
+     "chapter": "welcome"
+    },
+    {
+     "chapter": "the-app"
+    },
+    {
+     "chapter": "code-layout"
+    },
+    {
+     "chapter": "build-and-tools"
+    },
+    {
+     "chapter": "javascript-primer"
+    },
+    {
+     "folder": "project"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "icon": "\ud83e\uddf1",
+   "blurb": "The saved data, how a day is named and counted, and the helpers every screen uses.",
+   "items": [
+    {
+     "chapter": "days-and-dates"
+    },
+    {
+     "folder": "core"
+    },
+    {
+     "folder": "data"
+    }
+   ]
+  },
+  {
+   "id": "checkin",
+   "title": "The daily check-in",
+   "icon": "\u270d\ufe0f",
+   "blurb": "Six scores, the journal, yesterday's intention, and how every word is kept.",
+   "items": [
+    {
+     "chapter": "the-daily-check-in"
+    },
+    {
+     "chapter": "the-journal"
+    },
+    {
+     "folder": "today"
+    }
+   ]
+  },
+  {
+   "id": "photos",
+   "title": "Screenshots",
+   "icon": "\ud83d\udcf7",
+   "blurb": "Pictures attached to a day: resized, stored in IndexedDB, viewed, printed and backed up.",
+   "items": [
+    {
+     "chapter": "screenshots"
+    },
+    {
+     "folder": "photos"
+    }
+   ]
+  },
+  {
+   "id": "lookingback",
+   "title": "Looking back",
+   "icon": "\ud83d\udcc5",
+   "blurb": "The calendar, streaks, the charts and the achievements.",
+   "items": [
+    {
+     "chapter": "calendar-and-progress"
+    },
+    {
+     "folder": "calendar"
+    },
+    {
+     "folder": "progress"
+    }
+   ]
+  },
+  {
+   "id": "therapy",
+   "title": "Therapy prep",
+   "icon": "\ud83d\udde8",
+   "blurb": "The week since the last session, the agenda, homework, session notes and the printout.",
+   "items": [
+    {
+     "chapter": "therapy-prep"
+    },
+    {
+     "folder": "therapy"
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "title": "Around the app",
+   "icon": "\ud83d\udd12",
+   "blurb": "Settings, reminders, backup, the PIN lock, themes, installing and working offline.",
+   "items": [
+    {
+     "chapter": "pin-themes-offline"
+    },
+    {
+     "folder": "more"
+    },
+    {
+     "folder": "app"
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "The look",
+   "icon": "\ud83c\udfa8",
+   "blurb": "Colours in light and dark, the layout, and every stylesheet.",
+   "items": [
+    {
+     "chapter": "styles-and-themes"
+    },
+    {
+     "folder": "css"
+    }
+   ]
+  }
+ ],
+ "appendix": [
+  {
+   "route": "examples",
+   "title": "Live examples",
+   "icon": "\ud83e\uddea"
+  },
+  {
+   "route": "issues",
+   "title": "Optimizations & corrections",
+   "icon": "\ud83d\udee0\ufe0f"
+  },
+  {
+   "route": "index",
+   "title": "Index of every function",
+   "icon": "\ud83d\udd24"
+  },
+  {
+   "route": "gallery",
+   "title": "Screenshot gallery",
+   "icon": "\ud83d\uddbc\ufe0f"
+  },
+  {
+   "route": "status",
+   "title": "What's explained so far",
+   "icon": "\u2705"
+  }
+ ]
+}

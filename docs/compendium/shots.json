@@ -1,0 +1,308 @@
+{
+ "390-dark-1-home": {
+  "caption": "Cherish on first opening: an empty Today screen (iPhone, dark)",
+  "files": [
+   "today/0080",
+   "0020-page.css",
+   "0030-cards-forms.css",
+   "0040-today.css",
+   "src/index.template"
+  ]
+ },
+ "390-dark-2-today": {
+  "caption": "Today after a check-in: two scores, a win, an intention, a screenshot, the day flagged (iPhone, dark)",
+  "files": [
+   "today/",
+   "data/0030",
+   "0040-today.css",
+   "photos/0060",
+   "0070-screenshots.css"
+  ]
+ },
+ "390-dark-3-cal": {
+  "caption": "The calendar with one day logged (iPhone, dark)",
+  "files": [
+   "calendar/",
+   "0060-calendar.css"
+  ]
+ },
+ "390-dark-3-more": {
+  "caption": "The More screen: appearance, schedule, reminders, PIN, backup, footer (iPhone, dark)",
+  "files": [
+   "more/0200",
+   "0110-footer-print.css"
+  ]
+ },
+ "390-dark-3-progress": {
+  "caption": "Progress with almost no history (iPhone, dark)",
+  "files": [
+   "progress/",
+   "0090-progress.css"
+  ]
+ },
+ "390-dark-3-therapy": {
+  "caption": "The Therapy screen with one topic and nothing else yet (iPhone, dark)",
+  "files": [
+   "therapy/0140",
+   "0080-lists-stats.css"
+  ]
+ },
+ "390-dark-4-pin": {
+  "caption": "The PIN screen (iPhone, dark)",
+  "files": [
+   "app/0230",
+   "0100-lock-modals.css"
+  ]
+ },
+ "390-dark-5-sample-cal": {
+  "caption": "The calendar with 45 days of made-up history: shades, intention dots, flags (iPhone, dark)",
+  "files": [
+   "calendar/",
+   "core/0110",
+   "0060-calendar.css",
+   "0080-lists-stats.css",
+   "0010-colors.css"
+  ]
+ },
+ "390-dark-5-sample-more": {
+  "caption": "The More screen after a session and backup settings (iPhone, dark)",
+  "files": [
+   "more/",
+   "app/0230"
+  ]
+ },
+ "390-dark-5-sample-progress": {
+  "caption": "Progress with made-up history: tiles, the daily chart, intentions by week, achievements (iPhone, dark)",
+  "files": [
+   "progress/",
+   "0090-progress.css"
+  ]
+ },
+ "390-dark-5-sample-therapy": {
+  "caption": "The Therapy screen with a made-up week: agenda, comparison, homework, wins (iPhone, dark)",
+  "files": [
+   "therapy/",
+   "core/0070",
+   "0080-lists-stats.css"
+  ]
+ },
+ "390-dark-5-sample-today": {
+  "caption": "Today with made-up sample history: yesterday's intention answered, a screenshot added (iPhone, dark)",
+  "files": [
+   "today/",
+   "core/0040",
+   "0040-today.css"
+  ]
+ },
+ "390-dark-5-sample-viewer": {
+  "caption": "The screenshot viewer with a made-up picture and caption (iPhone, dark)",
+  "files": [
+   "photos/",
+   "0070-screenshots.css"
+  ]
+ },
+ "390-light-1-home": {
+  "caption": "Cherish on first opening: an empty Today screen (iPhone, light)",
+  "files": [
+   "today/0080",
+   "0020-page.css",
+   "0030-cards-forms.css",
+   "0040-today.css",
+   "src/index.template"
+  ]
+ },
+ "390-light-2-today": {
+  "caption": "Today after a check-in: two scores, a win, an intention, a screenshot, the day flagged (iPhone, light)",
+  "files": [
+   "today/",
+   "data/0030",
+   "0040-today.css",
+   "photos/0060",
+   "0070-screenshots.css"
+  ]
+ },
+ "390-light-3-cal": {
+  "caption": "The calendar with one day logged (iPhone, light)",
+  "files": [
+   "calendar/",
+   "0060-calendar.css"
+  ]
+ },
+ "390-light-3-more": {
+  "caption": "The More screen: appearance, schedule, reminders, PIN, backup, footer (iPhone, light)",
+  "files": [
+   "more/0200",
+   "0110-footer-print.css"
+  ]
+ },
+ "390-light-3-progress": {
+  "caption": "Progress with almost no history (iPhone, light)",
+  "files": [
+   "progress/",
+   "0090-progress.css"
+  ]
+ },
+ "390-light-3-therapy": {
+  "caption": "The Therapy screen with one topic and nothing else yet (iPhone, light)",
+  "files": [
+   "therapy/0140",
+   "0080-lists-stats.css"
+  ]
+ },
+ "390-light-4-pin": {
+  "caption": "The PIN screen (iPhone, light)",
+  "files": [
+   "app/0230",
+   "0100-lock-modals.css"
+  ]
+ },
+ "390-light-5-sample-cal": {
+  "caption": "The calendar with 45 days of made-up history: shades, intention dots, flags (iPhone, light)",
+  "files": [
+   "calendar/",
+   "core/0110",
+   "0060-calendar.css",
+   "0080-lists-stats.css",
+   "0010-colors.css"
+  ]
+ },
+ "390-light-5-sample-more": {
+  "caption": "The More screen after a session and backup settings (iPhone, light)",
+  "files": [
+   "more/",
+   "app/0230"
+  ]
+ },
+ "390-light-5-sample-progress": {
+  "caption": "Progress with made-up history: tiles, the daily chart, intentions by week, achievements (iPhone, light)",
+  "files": [
+   "progress/",
+   "0090-progress.css"
+  ]
+ },
+ "390-light-5-sample-therapy": {
+  "caption": "The Therapy screen with a made-up week: agenda, comparison, homework, wins (iPhone, light)",
+  "files": [
+   "therapy/",
+   "core/0070",
+   "0080-lists-stats.css"
+  ]
+ },
+ "390-light-5-sample-today": {
+  "caption": "Today with made-up sample history: yesterday's intention answered, a screenshot added (iPhone, light)",
+  "files": [
+   "today/",
+   "core/0040",
+   "0040-today.css"
+  ]
+ },
+ "390-light-5-sample-viewer": {
+  "caption": "The screenshot viewer with a made-up picture and caption (iPhone, light)",
+  "files": [
+   "photos/",
+   "0070-screenshots.css"
+  ]
+ },
+ "884-light-1-home": {
+  "caption": "Cherish on first opening: an empty Today screen (unfolded phone, light)",
+  "files": [
+   "today/0080",
+   "0020-page.css",
+   "0030-cards-forms.css",
+   "0040-today.css",
+   "src/index.template"
+  ]
+ },
+ "884-light-2-today": {
+  "caption": "Today after a check-in: two scores, a win, an intention, a screenshot, the day flagged (unfolded phone, light)",
+  "files": [
+   "today/",
+   "data/0030",
+   "0040-today.css",
+   "photos/0060",
+   "0070-screenshots.css"
+  ]
+ },
+ "884-light-3-cal": {
+  "caption": "The calendar with one day logged (unfolded phone, light)",
+  "files": [
+   "calendar/",
+   "0060-calendar.css"
+  ]
+ },
+ "884-light-3-more": {
+  "caption": "The More screen: appearance, schedule, reminders, PIN, backup, footer (unfolded phone, light)",
+  "files": [
+   "more/0200",
+   "0110-footer-print.css"
+  ]
+ },
+ "884-light-3-progress": {
+  "caption": "Progress with almost no history (unfolded phone, light)",
+  "files": [
+   "progress/",
+   "0090-progress.css"
+  ]
+ },
+ "884-light-3-therapy": {
+  "caption": "The Therapy screen with one topic and nothing else yet (unfolded phone, light)",
+  "files": [
+   "therapy/0140",
+   "0080-lists-stats.css"
+  ]
+ },
+ "884-light-4-pin": {
+  "caption": "The PIN screen (unfolded phone, light)",
+  "files": [
+   "app/0230",
+   "0100-lock-modals.css"
+  ]
+ },
+ "884-light-5-sample-cal": {
+  "caption": "The calendar with 45 days of made-up history: shades, intention dots, flags (unfolded phone, light)",
+  "files": [
+   "calendar/",
+   "core/0110",
+   "0060-calendar.css",
+   "0080-lists-stats.css",
+   "0010-colors.css"
+  ]
+ },
+ "884-light-5-sample-more": {
+  "caption": "The More screen after a session and backup settings (unfolded phone, light)",
+  "files": [
+   "more/",
+   "app/0230"
+  ]
+ },
+ "884-light-5-sample-progress": {
+  "caption": "Progress with made-up history: tiles, the daily chart, intentions by week, achievements (unfolded phone, light)",
+  "files": [
+   "progress/",
+   "0090-progress.css"
+  ]
+ },
+ "884-light-5-sample-therapy": {
+  "caption": "The Therapy screen with a made-up week: agenda, comparison, homework, wins (unfolded phone, light)",
+  "files": [
+   "therapy/",
+   "core/0070",
+   "0080-lists-stats.css"
+  ]
+ },
+ "884-light-5-sample-today": {
+  "caption": "Today with made-up sample history: yesterday's intention answered, a screenshot added (unfolded phone, light)",
+  "files": [
+   "today/",
+   "core/0040",
+   "0040-today.css"
+  ]
+ },
+ "884-light-5-sample-viewer": {
+  "caption": "The screenshot viewer with a made-up picture and caption (unfolded phone, light)",
+  "files": [
+   "photos/",
+   "0070-screenshots.css"
+  ]
+ }
+}

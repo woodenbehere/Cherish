@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cherish</title>
+<meta name="description" content="Daily marriage check-in, journal and therapy prep. Seen · Felt · Appreciated.">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cherish">
+<script>
+(function(){var t='auto';try{t=(JSON.parse(localStorage.getItem('cherish-v1'))||{}).settings.theme||'auto'}catch(e){}
+var m=window.matchMedia('(prefers-color-scheme: dark)');
+function a(){document.documentElement.dataset.theme=(t==='auto'?(m.matches?'dark':'light'):t)}a();
+window.__cherishTheme=function(v){t=v;a()};m.addEventListener&&m.addEventListener('change',a)})();
+</script>
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body>
+
+<div id="lock" aria-modal="true" role="dialog">
+  <div style="font-size:40px">♥</div>
+  <h2>Cherish</h2>
+  <p id="lockMsg">Enter your PIN</p>
+  <div class="dots" id="lockDots"><span></span><span></span><span></span><span></span></div>
+  <div class="pad" id="lockPad"></div>
+  <button class="forgot" id="forgotBtn">Forgot PIN?</button>
+</div>
+
+<header class="top">
+  <div class="logo">♥</div>
+  <div>
+    <h1>Cherish</h1>
+    <div class="tag">Seen · Felt · Appreciated</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="hbtn" id="installBtn" hidden>⤓ Install</button>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section class="view active" id="v-today">
+    <div id="sessionBanner"></div>
+    <div class="datebar">
+      <button class="iconbtn" id="prevDay" aria-label="Previous day">‹</button>
+      <div class="d" id="dayLabel"></div>
+      <button class="iconbtn" id="nextDay" aria-label="Next day">›</button>
+    </div>
+    <div class="row" style="justify-content:center;margin:-6px 0 12px" id="todayJump"></div>
+
+    <div class="card" id="yIntentCard" hidden>
+      <h2>Yesterday's intention</h2>
+      <div class="intent" id="yIntentText"></div>
+      <p class="sub" style="margin-bottom:6px">Did I follow through?</p>
+      <div class="seg" id="keptSeg">
+        <button data-v="yes">Yes</button><button data-v="partly">Partly</button><button data-v="no">No</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Seen · Felt · Appreciated</h2>
+      <p class="sub">Honestly, from her side of the table: how did today go?</p>
+      <div id="rate-seen"></div>
+      <div id="rate-felt"></div>
+      <div id="rate-appreciated"></div>
+      <label class="f" for="f-showed">What I actually did to show it <small>(specifics)</small></label>
+      <textarea id="f-showed" data-k="showed" placeholder="Thanked her for…, asked about…, put my phone down when…"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Us &amp; me</h2>
+      <p class="sub">The closeness between us, and how I carried myself.</p>
+      <div id="rate-connection"></div>
+      <div id="rate-tone"></div>
+      <div id="rate-patience"></div>
+    </div>
+
+    <div class="card">
+      <h2>The day</h2>
+      <label class="f" for="f-wins">Wins <small>· what went well between us</small></label>
+      <textarea id="f-wins" data-k="wins"></textarea>
+      <label class="f" for="f-struggles">Struggles <small>· what was hard</small></label>
+      <textarea id="f-struggles" data-k="struggles"></textarea>
+      <label class="f" for="f-triggers">Triggers <small>· what set me off</small></label>
+      <textarea id="f-triggers" data-k="triggers"></textarea>
+      <label class="f" for="f-handled">How I handled it <small>· and what I'd do differently</small></label>
+      <textarea id="f-handled" data-k="handled"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Her world</h2>
+      <p class="sub">What's going on with her? How did she seem, what is she carrying, what might she need from me?</p>
+      <textarea id="f-her" data-k="her" style="min-height:90px"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Screenshots &amp; photos</h2>
+      <p class="sub">Texts, notes, moments worth keeping or talking through. Tap one to view, caption or delete it.</p>
+      <div class="row">
+        <button class="btn" id="addPhotoBtn">＋ Add screenshot</button>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      </div>
+      <div class="thumbs" id="dayThumbs"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tomorrow's intention</h2>
+      <p class="sub">One concrete thing I'll do for her tomorrow. I'll check it off tomorrow.</p>
+      <input type="text" id="f-intention" data-k="intention" placeholder="e.g. Ask about her day and just listen, no fixing">
+    </div>
+
+    <div class="card">
+      <h2>Journal</h2>
+      <p class="sub">Anything else on my heart and mind.</p>
+      <textarea id="f-journal" data-k="journal" style="min-height:130px"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="flagrow" id="flagRow"><div class="box">✓</div><div><b>Bring this day to therapy</b><div class="sub" style="margin:0">Shows up in my session prep</div></div></div>
+      <label class="f" for="quickTopic">Add a topic for therapy</label>
+      <div class="row"><input type="text" id="quickTopic" placeholder="Something to talk through" style="flex:1"><button class="btn small" id="quickTopicBtn">Add</button></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="v-cal">
+    <div class="stats" id="calStats" style="margin-bottom:14px"></div>
+    <div class="card">
+      <div class="calhead">
+        <button class="iconbtn" id="calPrev" aria-label="Previous month">‹</button>
+        <div class="m" id="calMonth"></div>
+        <button class="iconbtn" id="calNext" aria-label="Next month">›</button>
+      </div>
+      <div class="cal" id="calGrid"></div>
+      <div class="legend">
+        <span>Seen·Felt·Appreciated avg:</span>
+        <span><i class="sw" style="background:var(--h1)"></i>1–2</span>
+        <span><i class="sw" style="background:var(--h2)"></i>3</span>
+        <span><i class="sw" style="background:var(--h3)"></i>4</span>
+        <span><i class="sw" style="background:var(--h4)"></i>5</span>
+      </div>
+      <div class="legend">
+        <span>⚑ therapy</span><span>🗨 session</span><span>📷 screenshot</span>
+        <span><i class="sw" style="background:var(--good);border-radius:50%"></i>intention kept</span>
+        <span><i class="sw" style="background:var(--gold);border-radius:50%"></i>partly</span>
+        <span><i class="sw" style="background:var(--bad);border-radius:50%"></i>missed</span>
+      </div>
+      <p class="sub" style="margin-top:10px">Tap any day to open, review or edit it.</p>
+    </div>
+  </section>
+
+  <!-- THERAPY -->
+  <section class="view" id="v-therapy">
+    <div class="banner" id="nextSessionCard"></div>
+
+    <div class="card">
+      <h2>My agenda</h2>
+      <p class="sub">Topics to bring up. Check them off once discussed.</p>
+      <ul class="list" id="topicList"></ul>
+      <div class="row" style="margin-top:10px"><input type="text" id="topicInput" placeholder="Add a topic" style="flex:1"><button class="btn small" id="topicAdd">Add</button></div>
+      <div id="flaggedDays"></div>
+    </div>
+
+    <div class="card">
+      <h2>This week at a glance</h2>
+      <p class="sub" id="weekRange"></p>
+      <div id="weekCompare"></div>
+    </div>
+
+    <div class="card">
+      <h2>Homework</h2>
+      <p class="sub" id="hwSub">From my last session.</p>
+      <ul class="list" id="hwList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>From my week</h2>
+      <h3>Wins</h3><ul class="list" id="wkWins"></ul>
+      <h3>Struggles</h3><ul class="list" id="wkStruggles"></ul>
+      <h3>Triggers &amp; how I handled them</h3><ul class="list" id="wkTriggers"></ul>
+      <h3>Her world</h3><ul class="list" id="wkHer"></ul>
+      <h3>Screenshots</h3><div class="thumbs" id="wkThumbs"></div>
+    </div>
+
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="logSessionBtn">✎ Log a session</button>
+      <button class="btn ghost" id="printBtn">⎙ Print / PDF summary</button>
+    </div>
+
+    <div class="card">
+      <h2>Session history</h2>
+      <div id="sessionHistory"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="v-progress">
+    <div class="stats" id="progStats" style="margin-bottom:14px"></div>
+    <div class="rangebar" id="rangeBar">
+      <button data-r="30" class="on">30 days</button><button data-r="90">90 days</button><button data-r="365">1 year</button>
+    </div>
+    <div class="card">
+      <h2>Daily scores</h2>
+      <p class="sub">1–5. Tap or drag across the chart for a day's numbers. Gaps are days not logged.</p>
+      <div class="chartwrap" id="chart1"></div>
+      <div class="legend" id="chart1Legend"></div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost small" id="tableToggle">Show as table</button></div>
+      <div id="chartTable" hidden style="margin-top:10px;max-height:320px;overflow:auto"></div>
+    </div>
+    <div class="card">
+      <h2>Intentions kept, by week</h2>
+      <p class="sub">Share of intentions I followed through on (partly counts as half).</p>
+      <div class="chartwrap" id="chart2"></div>
+    </div>
+    <div class="card">
+      <h2>Achievements</h2>
+      <div class="ach" id="achGrid"></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="view" id="v-more">
+    <div class="card">
+      <h2>Appearance</h2>
+      <p class="sub">Auto follows your phone's light or dark setting.</p>
+      <div class="tseg" id="themeSeg"><button data-t="auto">◐ Auto</button><button data-t="light">☀ Light</button><button data-t="dark">☾ Dark</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Therapy schedule</h2>
+      <div class="row">
+        <div style="flex:1;min-width:140px"><label class="f" for="s-day">Day</label>
+          <select id="s-day"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></div>
+        <div style="flex:1;min-width:140px"><label class="f" for="s-time">Time</label><input type="time" id="s-time"></div>
+      </div>
+      <label class="f" for="s-therapist">Therapist's name <small>(optional, for the printout)</small></label>
+      <input type="text" id="s-therapist">
+    </div>
+
+    <div class="card">
+      <h2>Reminders</h2>
+      <p class="sub">Web apps can't reliably fire alarms on their own, so the dependable option is a repeating event in your phone's calendar, with an alert an hour before.</p>
+      <div class="row">
+        <button class="btn" id="icsBtn">📅 Add weekly reminder to calendar</button>
+        <button class="btn ghost" id="notifBtn">🔔 Allow in-app notifications</button>
+      </div>
+      <p class="sub" style="margin-top:8px" id="notifState"></p>
+    </div>
+
+    <div class="card">
+      <h2>PIN lock</h2>
+      <p class="sub" id="pinState"></p>
+      <div class="row">
+        <button class="btn" id="pinSet">Set PIN</button>
+        <button class="btn ghost" id="pinRemove">Remove PIN</button>
+      </div>
+      <label class="f" for="s-relock">Lock again after leaving the app</label>
+      <select id="s-relock">
+        <option value="0">Immediately</option><option value="60">After 1 minute</option><option value="300">After 5 minutes</option><option value="900">After 15 minutes</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="sub">Everything stays on this device. Export regularly so nothing is lost if the phone is replaced or the browser is cleared. Backups include your screenshots.</p>
+      <div class="row">
+        <button class="btn" id="exportBtn">⤓ Export backup</button>
+        <button class="btn ghost" id="importBtn">⤒ Import backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="sub" style="margin-top:8px" id="lastBackup"></p>
+    </div>
+
+    <div class="card">
+      <h2>Reset</h2>
+      <p class="sub">Erase every entry, session and setting on this device.</p>
+      <button class="btn danger" id="resetBtn">Erase all data</button>
+    </div>
+
+    <footer class="foot">
+      <div><b>Cherish</b> · a Parden Web App</div>
+      <div><a href="mailto:jdparden@gmail.com?subject=Cherish%20app">✉ Email me</a></div>
+      <div><a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">♥ Donate via Venmo @James-Parden</a></div>
+      <div style="font-size:11px;margin-top:6px">Your entries never leave this device.</div>
+      <div style="font-size:12px;margin-top:4px" id="appVersion"></div>
+    </footer>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-v="today" class="on"><span class="i">✎</span>Today</button>
+  <button data-v="cal"><span class="i">▦</span>Calendar</button>
+  <button data-v="therapy"><span class="i">🗨</span>Therapy</button>
+  <button data-v="progress"><span class="i">↗</span>Progress</button>
+  <button data-v="more"><span class="i">⚙</span>More</button>
+</nav>
+
+<div class="modal" id="sessionModal">
+  <div class="sheet">
+    <h2>Log a session</h2>
+    <p class="sub">Capture it while it's fresh.</p>
+    <label class="f" for="m-date">Session date</label>
+    <input type="date" id="m-date">
+    <label class="f" for="m-take">Key takeaways</label>
+    <textarea id="m-take" placeholder="What clicked, what I learned about myself or about her"></textarea>
+    <label class="f" for="m-hw">Homework <small>(one item per line)</small></label>
+    <textarea id="m-hw" placeholder="Practice the pause before responding&#10;Ask her one open question each evening"></textarea>
+    <label class="f" for="m-focus">My focus this week</label>
+    <input type="text" id="m-focus" placeholder="e.g. Softer start-ups">
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="m-save">Save session</button>
+      <button class="btn ghost" id="m-cancel">Cancel</button>
+      <button class="btn danger small" id="m-delete" hidden style="margin-left:auto">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pinModal">
+  <div class="sheet">
+    <h2 id="pinModalTitle">Set a PIN</h2>
+    <p class="sub">Four digits. If you forget it, the only way back in is erasing your data, so export a backup first.</p>
+    <label class="f" for="pin1">New PIN</label>
+    <input type="password" id="pin1" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off">
+    <label class="f" for="pin2">Confirm PIN</label>
+    <input type="password" id="pin2" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off">
+    <p class="sub" id="pinErr" style="color:var(--bad)"></p>
+    <div class="row"><button class="btn" id="pinSave">Save PIN</button><button class="btn ghost" id="pinCancel">Cancel</button></div>
+  </div>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true">
+  <div class="vimg"><img id="vImg" alt="Screenshot"></div>
+  <div class="vbar">
+    <div style="color:#c9d5e2;font-size:13px" id="vDate"></div>
+    <input type="text" id="vCap" placeholder="Add a caption (optional)">
+    <div class="row">
+      <button class="btn" id="vClose">Done</button>
+      <button class="btn ghost" id="vOpenDay" hidden>Open this day</button>
+      <button class="btn danger small" id="vDel" style="margin-left:auto">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="iosModal">
+  <div class="sheet">
+    <h2>Install on iPhone / iPad</h2>
+    <p>1. Tap the <b>Share</b> button (square with an arrow) in Safari.</p>
+    <p>2. Choose <b>Add to Home Screen</b>.</p>
+    <p>3. Tap <b>Add</b>.</p>
+    <button class="btn" id="iosClose">Got it</button>
+  </div>
+</div>
+
+<div class="saved" id="savedPill">Saved</div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+(() => {
+'use strict';
+/*@@JS@@*/})();
+</script>
+</body>
+</html>

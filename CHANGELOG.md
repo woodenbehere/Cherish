@@ -2,6 +2,11 @@
 
 Newest first. Versions before 16 were numbered 1.0–1.5; the cache name now counts up as `cherish-vN`.
 
+## v17 — Dec 24, 2026
+- Added the Code Compendium at `compendium/`: every line of the code explained, 13 live examples, screenshots with made-up sample entries, and a review list of 14 problems found (not yet fixed).
+- The service worker leaves `compendium/` to its own service worker. No change to the app itself.
+- The smoke test now photographs every screen with made-up sample history for the compendium.
+
 ## v16 — Dec 24, 2026
 - Restructured into readable source files under `src/` with a build, code map, lint, smoke test and CI. The built script and stylesheet are identical to 1.5.0's apart from the version number.
 - The footer's email link now goes to JD's address.

@@ -1,0 +1,67 @@
+/* Saved pill, session banner and tab bar */
+.saved {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  background: var(--ink);
+  color: var(--bg);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  z-index: 40;
+}
+.saved.show {
+  opacity: 0.92;
+}
+.banner {
+  background: linear-gradient(135deg, var(--accent), #132f4b);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.banner b {
+  font-family: var(--serif);
+  font-size: 17px;
+}
+.banner .btn {
+  background: #fff;
+  color: #1f4e79;
+  margin-top: 10px;
+}
+nav.tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+nav.tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 9px 0 8px;
+  font-size: 11px;
+  color: var(--ink2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+nav.tabs button .i {
+  font-size: 21px;
+  line-height: 1;
+}
+nav.tabs button.on {
+  color: var(--accent-text);
+  font-weight: 700;
+}

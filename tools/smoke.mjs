@@ -40,6 +40,9 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const URL0 = `http://localhost:${server.address().port}/index.html`;
 
+/* a made-up screenshot of a text conversation (grey and blue bubbles, no words) */
+const SAMPLE_SHOT = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAHgAAADwCAIAAABE5TcwAAAEEUlEQVR4Xu3cMY4UMRBA0V5EQELAwbgLR+EunIaQlICVIIAMhCyhkVB3ebY9v8ru/2LE2F+FZ6dn8dPnL183Pd6rx7+E/jI0xNAQQ0MMDTE0xNAQQ0MMDTE0xNAQQ0MMDTE0xNAQQ0MMDTE05Onb95/QS12bEw0xNMTQEENDDA0xNMTQEENDXve/zru3b/r/cAXPP35VWEbTFXq6xE1bdpHc8dExaeV/iqw/CF1klSdV2MVR6ArrGyV9L/HRoSF2Q6ePwHC5O3KiIYaGGBpiaIihIYaGGBpiaIihIYaG7IYu8hh3oNwdOdGQo9C5IzBW+l6CiU5f3xAVdhEfHRVWeUaR9Xd9OdvWmvs89wWKJG66Qjel1j2d+OjQEIaGGBpiaIihIYaGGBpiaIihIYaG3PERnPH+42/mhUb59OGp568q9H/Bp0t8K8xd5eiYuvK2xesvEXr2ys3xLvJDr1E5bJ0f+iKSQ680zsdDnRz6OgwNMTTE0BBDQwwNMTTE0BBDQwwNSQ4dPsadzt6OkkNfR37olYb6YC/5obdtkdbHE1Mi9AKtw3+Xhb6cDb+kqClM3JQLvaoqR8fyDA0xNMTQEENDDA0xNMTQEENDDA254zf+vd3gjK7Q0yVuvOMfVWRKgjO6yCpPqrCLo9AV1jdK+l78qQOyGzp9BIbL3ZETDTE0xNAQQ0MMDTE0xNAQQ0MMDTE0ZDf0enfr5u7IiYYchc4dgbHS9xJMdPr6hqiwi/joqLDKM4qsv+vLWe/4P68rdFNkNCYVHx0awtAQQ0MMDTE0xNAQQ0MMDTE0xNCQOz6CM6a7f3e+2w2mS3wrzF3l6Ji6cnjv/LbVCD175cY7/jkHrascHctLDr3GoXFrb0fJoa/D0BBDQwwNMTTE0BBDQwwNMTTE0JDk0OFj3Ol4x3+y5Ile4C70W97xT/COf0L4ZlPu6vnpnlCHiZtyoVeV/2Z4EYaGGBpiaIihIYaGGBpiaIihIYaG3PEb/7m31b5AqVsCukJPl7jxjn9UkSkJzugiqzypwi6OQldY3yjpe/GnDshu6PQRGC53R040xNAQQ0MMDTE0xNAQQ0MMDTE0xNCQ3dClnpoPkbsjJxpyFDp3BMZK30sw0enrG6LCLuKjo8Iqzyiy/q4vZ73j/7yu0E2R0ZhUfHRoCENDDA0xNMTQEENDDA0xNMTQEEND7vgIzvB2g4ebLvGt8DKJKkfH1JXDe+e9438k7/jneMd/vuQzevaj+X/e8Z8seaKvw9AQQ0MMDTE0xNAQQ0MMDTE0JDl0+Bh3Ot7xnyx5or3jH7XGAeId/4RwVspdPT/dE+owcVMu9Kry3wwvwtAQQ0MMDTE0xNAQQ0MMDTE0xNAQQ0MMDTE0xNAQQ0MMDTE0xNCQP3xI+IwqzCgYAAAAAElFTkSuQmCC', 'base64');
+
 const browser = await pw.chromium.launch({ executablePath: CHROME });
 const problems = [];
 const want = 'Version ' + version();
@@ -62,7 +65,17 @@ for (const width of [344, 390, 884])
         problems.push(`${tag}: ${what}: ${e.message.split('\n')[0]}`);
       }
     };
-    const shot = async (name, full) => pg.screenshot({ path: path.join(OUT, `${tag}-${name}.png`), fullPage: !!full });
+    /* a full-page shot grows the window to the page's height first, so the fixed tab bar sits at the bottom of the
+       picture instead of floating in the middle of it */
+    const shot = async (name, full) => {
+      const file = path.join(OUT, `${tag}-${name}.png`);
+      if (!full) return pg.screenshot({ path: file });
+      const h = await pg.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+      await pg.setViewportSize({ width, height: Math.max(900, h) });
+      await pg.waitForTimeout(80);
+      await pg.screenshot({ path: file });
+      await pg.setViewportSize({ width, height: 900 });
+    };
     const tap = sel => pg.evaluate(s => document.querySelector(s).click(), sel);
     await pg.goto(URL0);
     await pg.waitForTimeout(300);
@@ -108,11 +121,12 @@ for (const width of [344, 390, 884])
       if (!s.days[today].flagged || s.topics.length !== 1) throw new Error('flag or topic not saved');
     });
     await step('add a screenshot', async () => {
-      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEUlEQVR4nGNgYPj/n4GBgYEBABfsAv7Ftm4LAAAAAElFTkSuQmCC', 'base64');
+      const png = SAMPLE_SHOT;
       await pg.setInputFiles('#photoInput', { name: 'shot.png', mimeType: 'image/png', buffer: png });
       await pg.waitForTimeout(600);
       if ((await pg.locator('#dayThumbs .t').count()) !== 1) throw new Error('no thumbnail after adding a screenshot');
     });
+    await pg.waitForTimeout(3300); // let the 'Screenshot added' toast go before the picture
     await shot('2-today', true);
     await step('yesterday\'s intention comes back the next day', async () => {
       await tap('#nextDay'); // can't go past today
@@ -183,6 +197,14 @@ for (const width of [344, 390, 884])
     await pg.reload();
     await pg.waitForTimeout(500);
     await step('sample history: checks and pictures', async () => {
+      await pg.setInputFiles('#photoInput', { name: 'sample.png', mimeType: 'image/png', buffer: SAMPLE_SHOT });
+      await pg.waitForTimeout(600);
+      await tap('#dayThumbs .t');
+      await pg.waitForTimeout(300);
+      await pg.fill('#vCap', 'Sample: a text thread');
+      await shot('5-sample-viewer');
+      await tap('#vClose');
+      await pg.waitForTimeout(3300); // the toast fades after 3.2 s
       await shot('5-sample-today', true);
       for (const v of ['cal', 'therapy', 'progress', 'more']) {
         await tap(`#tabs button[data-v=${v}]`);

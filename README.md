@@ -6,6 +6,8 @@ Use it: https://woodenbehere.github.io/Cherish/
 
 A Parden Web App, 2026.
 
+**Code Compendium:** https://woodenbehere.github.io/Cherish/compendium/ explains every line of the code, with live examples you can edit and run, screenshots (made-up sample entries only) and a list of problems found. It installs as its own app (the Cherish heart with a CC seal).
+
 ## Working on the code
 
 The app is one page, `index.html`, but that file is **built** from the sources in `src/`. Edit `src/`, never `index.html`.
@@ -26,6 +28,8 @@ src/
   types/app.d.ts           the shape of the saved data, for autocomplete
 tools/                     build, code map, version bump, smoke test
 CODEMAP.md                 every file and every top-level name, with links (generated)
+compendium/                the Code Compendium app (built; its data is generated)
+docs/compendium/           the compendium's chapters and explanations (written by hand)
 ```
 
 The script files all run in one shared scope, in the order of their numbers, exactly as if they were one script; the template wraps them in `(() => { 'use strict'; … })()`, as the original single file did, so none of the app's names leak onto `window`. A function in `today/` can call one in `photos/` with no imports. Numbers go up in tens, so a new file can slot in between two others.

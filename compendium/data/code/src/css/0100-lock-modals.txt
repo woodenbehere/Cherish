@@ -1,0 +1,132 @@
+/* Toast, PIN screen and pop-up sheets */
+.toast {
+  position: fixed;
+  top: calc(80px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--gold);
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: all 0.35s;
+  z-index: 60;
+  text-align: center;
+  max-width: 90vw;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#lock {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, var(--accent), #0d2034);
+  color: #fff;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+#lock.show {
+  display: flex;
+}
+#lock h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  margin: 8px 0 4px;
+}
+#lock p {
+  opacity: 0.85;
+  margin: 0 0 20px;
+  text-align: center;
+}
+.dots {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.dots span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.dots span.f {
+  background: #fff;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 14px;
+}
+.pad button {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+.pad button.blank {
+  visibility: hidden;
+}
+#lock .forgot {
+  margin-top: 22px;
+  background: none;
+  border: none;
+  color: #fff;
+  opacity: 0.75;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 35, 0.45);
+  z-index: 80;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal.show {
+  display: flex;
+}
+.modal .sheet {
+  background: var(--bg);
+  width: 100%;
+  max-width: 720px;
+  border-radius: 20px 20px 0 0;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height: 90vh;
+  overflow: auto;
+}
+.modal .sheet h2 {
+  font-family: var(--serif);
+  color: var(--accent-text);
+  margin: 0 0 6px;
+}
