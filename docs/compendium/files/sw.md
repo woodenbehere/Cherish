@@ -11,7 +11,7 @@ A service worker is a small script the browser keeps running beside the app's ad
 **Install**: fetch every asset fresh (`cache: 'reload'`, skipping the browser's own cache) into a cache named for this version, then take over at once (`skipWaiting`) rather than waiting for every open copy of the app to close.
 
 @@ "self.addEventListener('activate'"
-**Activate**: delete every cache with another name (older versions), and take charge of open pages straight away (`clients.claim`). The page reloads itself once when that happens ([[app/0260-install-offline.js]]).
+**Activate**: delete this app's own older caches (names starting `cherish-`, checked by **`OWN_CACHE`**), and take charge of open pages straight away (`clients.claim`). All the Parden Web Apps share one address, `woodenbehere.github.io`, and so one set of caches; clearing only its own means an update to this app no longer deletes the other apps' offline copies, or the Code Compendium's. The page reloads itself once when that happens ([[app/0260-install-offline.js]]).
 
 @@ "self.addEventListener('fetch'"
 **Answering requests.** Only this site's `GET` requests; anything else goes straight to the network.

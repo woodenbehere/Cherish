@@ -2,6 +2,10 @@
 
 Newest first. Versions before 16 were numbered 1.0–1.5; the cache name now counts up as `cherish-vN`.
 
+## v18 — 2026-12-27
+
+- An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
+
 ## v17 — Dec 24, 2026
 - Added the Code Compendium at `compendium/`: every line of the code explained, 13 live examples, screenshots with made-up sample entries, and a review list of 14 problems found (not yet fixed).
 - The service worker leaves `compendium/` to its own service worker. No change to the app itself.
