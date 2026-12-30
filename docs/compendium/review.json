@@ -1,5 +1,5 @@
 {
- ".github/workflows/check.yml::^": "c911067e7d",
+ ".github/workflows/check.yml::^": "0b3ad41c53",
  "eslint.config.mjs::^": "4e07ce345e",
  "manifest.webmanifest::^": "e75e6e6892",
  "package.json::^": "4367fa3474",
